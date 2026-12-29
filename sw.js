@@ -1,5 +1,5 @@
 // Opens the page without internet: newest copy when online, saved copy when not
-const C = 'raceway-4';
+const C = 'raceway-5';
 self.addEventListener('install', e => e.waitUntil(caches.open(C).then(c => c.addAll(['./', 'config.js', 'manifest.webmanifest', 'icon.png'])).then(() => self.skipWaiting())));
 self.addEventListener('activate', e => e.waitUntil(self.clients.claim()));
 self.addEventListener('fetch', e => {
