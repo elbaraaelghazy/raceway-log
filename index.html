@@ -1,0 +1,301 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>سجل الحوض | ECUBED</title>
+<meta name="robots" content="noindex">
+<meta name="theme-color" content="#0f4a2c">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="icon" href="icon.png">
+<link rel="apple-touch-icon" href="icon.png">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Readex+Pro:wght@400;500;700&display=swap">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#0c1a12);--ink:light-dark(#10251a,#e6f3e9);--soft:light-dark(#e4f2dc,#173023);--line:light-dark(#7d9484,#58735f);--deep:light-dark(#0f4a2c,#0a3520);--act:light-dark(#0f5c35,#8fdc8a);--onact:light-dark(#fff,#08200f);--warn:light-dark(#b3320f,#ffa184)}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.6 "Readex Pro",Tahoma,sans-serif;overflow-x:clip}
+.band{padding:clamp(24px,4vw,48px) max(5vw,16px)}.in{max-width:1080px;margin:auto}
+h1{font-size:clamp(30px,6vw,46px);line-height:1.15;margin:0}h2{font-size:24px;line-height:1.25;margin:0 0 14px}p{margin:0 0 10px}
+button,input,select,textarea{font:inherit;color:inherit}
+button,.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1px solid var(--line);background:transparent;cursor:pointer;text-decoration:none;color:inherit;display:inline-flex;align-items:center}
+.go{background:var(--act);color:var(--onact);border-color:transparent;font-weight:700}
+:focus-visible{outline:3px solid #e0a100;outline-offset:2px}button:disabled{opacity:.6}[hidden]{display:none!important}
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important;transition:none!important}}
+</style>
+</head>
+<body>
+<style>
+#top{background:var(--deep);color:#f2faee}#top .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+#top button{border-color:#b9d8b5;min-height:44px}#pond{display:block;width:100%;max-width:700px;margin:18px auto 6px}#when{text-align:center;margin:0 0 14px}
+#pond text{font-family:"Readex Pro",Tahoma,sans-serif;text-anchor:middle}
+.acts{display:flex;gap:10px;flex-wrap:wrap}
+#jobs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:10px;max-width:700px;margin:auto}#jobs a{background:#f2faee;color:#10251a;border-radius:12px;padding:10px;text-align:center;text-decoration:none;font-size:14px;line-height:1.35}#jobs a.now{background:#ffd34d}#jobs b{display:block;font-size:24px}
+</style>
+<header id="top" class="band"><div class="in">
+<div class="row"><h1 data-ar="سجل الحوض اليومي">Raceway daily log</h1><button id="lang" type="button">العربية</button></div>
+<svg id="pond" viewBox="0 0 800 300" role="img" aria-label="Raceway pond, latest pH">
+<rect x="12" y="20" width="776" height="268" rx="134" fill="#072616"/><rect x="12" y="10" width="776" height="268" rx="134" fill="#cfd6c8"/><rect id="water" x="26" y="24" width="748" height="240" rx="120" fill="#2f8f46"/>
+<path d="M150 62H560M240 80H480M250 228H650M330 212H560" stroke="#fff" stroke-opacity=".28" stroke-width="5" stroke-linecap="round"/>
+<rect x="150" y="100" width="500" height="88" rx="44" fill="#eef4e8"/>
+<g fill="#e9b11c"><rect x="196" y="34" width="10" height="62"/><rect x="212" y="34" width="10" height="62"/><rect x="228" y="34" width="10" height="62"/><rect x="180" y="34" width="10" height="62"/></g><rect x="172" y="60" width="74" height="10" fill="#4a3a07"/>
+<path d="M600 74h44l-12-10m12 10l-12 10M210 246h-44l12-10m-12 10l12 10" fill="none" stroke="#fff" stroke-width="6" stroke-linecap="round"/>
+<text id="big" x="400" y="160" font-size="44" font-weight="700" fill="#0f3a22">pH –</text></svg>
+<p id="when" role="status">Loading…</p>
+<nav id="jobs"><a href="#m" id="j1"><b id="n1">0</b><span data-ar="قراءات اليوم">Readings today</span></a><a href="#a" id="j2"><b id="n2">0</b><span data-ar="إضافات اليوم">Additions today</span></a><a href="#h" id="j3"><b id="n3">0</b><span data-ar="حصاد اليوم (من 3 إلى 6)">Harvests today (3 to 6)</span></a></nav>
+</div></header>
+
+<style>#ask .btns button{flex:1 1 200px;justify-content:center;min-height:64px;font-size:20px}#bar{background:var(--soft);padding-block:12px}#bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}#bar button{min-height:44px;padding:6px 14px}#sync{flex:1 1 220px}.shut{display:none}</style>
+<section id="gate" class="band" hidden><div class="in"><h2 data-ar="اكتب الرقم السري">Enter the PIN</h2><p data-ar="اطلبه من المسؤول. تكتبه مرة واحدة على هذا الهاتف.">Ask the manager for it. You enter it once on this phone.</p><form id="gf" class="f"><label><span data-ar="الرقم السري">PIN</span><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="40"></label><div class="wide"><p id="ge" class="err" role="alert"></p><button class="go" data-ar="دخول">Open the log</button></div></form></div></section>
+<section id="ask" class="band"><div class="in"><h2 data-ar="من أنت؟">Who are you?</h2><div class="acts btns" id="names"></div></div></section>
+
+
+<div id="entry" hidden>
+<div id="bar" class="band"><div class="in"><span id="as"><span data-ar="الاسم:">Name:</span> <b id="asName"></b></span><label id="whoL"><span data-ar="اكتب اسمك">Type your name</span> <input id="who" autocomplete="name" maxlength="60" style="min-height:46px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)"></label><button id="change" type="button" data-ar="تغيير">Change</button><span id="sync" role="status"></span><button id="retry" type="button" hidden data-ar="أرسل الآن">Send now</button></div></div>
+<style>
+.f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 20px}
+.f label{display:block;font-weight:500}.f small{display:block;font-weight:400;font-size:14px;line-height:1.4}
+.f input,.f select,.f textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
+.wide{grid-column:1/-1}#ph,#temp,#amt,#kg{font-size:22px;font-weight:700}.err{color:var(--warn);font-weight:700;margin:0 0 8px}.err:empty{display:none}
+summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.shot{display:flex;flex-direction:column;gap:8px;padding:14px;border:1.5px solid var(--line);border-radius:12px}.shot button{justify-content:center}.shot .go{min-height:56px;font-size:18px;margin-top:auto}.shot .prev{margin:0;align-self:center}
+.prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}.ok{font-weight:700;margin:12px 0 0}.ok:empty{display:none}#call{color:var(--warn);font-weight:700;font-size:20px;margin:12px 0 0}
+</style>
+<section id="m" class="band"><div class="in"><h2 data-ar="قراءات اليوم">Readings today</h2><p id="due" style="font-weight:700;font-size:18px" hidden></p>
+<form id="mf" class="f" novalidate>
+<label><span data-ar="الأس الهيدروجيني pH">pH</span><input id="ph" type="text" inputmode="decimal" autocomplete="off"></label>
+<label><span data-ar="حرارة الماء (°م)">Water temperature (°C)</span><input id="temp" type="text" inputmode="decimal" autocomplete="off"></label>
+<div class="wide shots">
+<div class="shot"><b data-ar="زجاجة العينة">Sample bottle</b><small data-ar="زجاجة شفافة أمام خلفية بيضاء">Clear bottle, white background</small><img id="prev3" class="prev" alt="Sample bottle" hidden><input id="photo3" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo3" data-ar="افتح الكاميرا">Open camera</button><button type="button" data-pick="photo3" data-ar="اختر من الصور">Choose from photos</button></div>
+<div class="shot"><b data-ar="شريط فحص الماء">Water test strip</b><small data-ar="كل المربعات الملونة بجانب جدول ألوان العلبة">All the colored squares, beside the chart on the box</small><img id="prev" class="prev" alt="Water test strip" hidden><input id="photo" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo" data-ar="افتح الكاميرا">Open camera</button><button type="button" data-pick="photo" data-ar="اختر من الصور">Choose from photos</button></div>
+<div class="shot"><b data-ar="البدّال">Paddlewheel</b><small data-ar="أظهر العجلة كاملة">Show the whole wheel</small><img id="prev2" class="prev" alt="Paddlewheel" hidden><input id="photo2" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo2" data-ar="افتح الكاميرا">Open camera</button><button type="button" data-pick="photo2" data-ar="اختر من الصور">Choose from photos</button></div>
+</div>
+<p id="camN" class="wide" role="status" style="margin:0;font-weight:700" hidden></p>
+<label><span data-ar="البدّال">Paddlewheel</span><select id="paddle"><option value="on" data-ar="يعمل">Running</option><option value="off" data-ar="متوقف">Stopped</option></select></label>
+<img id="prev2" class="wide prev" alt="Paddlewheel" hidden>
+<details class="wide"><summary data-ar="العمق والملاحظات (اختياري)">Depth and notes (optional)</summary><div class="f">
+<label><span data-ar="عمق الماء (سم)">Water depth (cm)</span><input id="depth" type="text" inputmode="decimal" autocomplete="off"></label>
+<label class="wide"><span data-ar="ملاحظات">Notes</span><textarea id="notes" rows="2" maxlength="600"></textarea></label></div></details>
+<div class="wide"><p id="me" class="err" role="alert"></p><button class="go" data-ar="احفظ القراءات">Save readings</button><p id="mok" class="ok" role="status"></p><p id="call" hidden data-ar="هذه القراءة تحتاج إلى متابعة. اتصل بالمسؤول الآن.">This reading needs attention. Call the manager now.</p></div>
+</form></div></section>
+
+<section id="a" class="band" style="background:var(--soft)"><div class="in"><h2 data-ar="الإضافات">Additions</h2><p data-ar="سجّل كل مادة وحدها بعد إضافتها.">Record each item separately, after you add it.</p>
+<form id="af" class="f" novalidate>
+<label><span data-ar="سبب الإضافة">Reason</span><select id="why"><option value="ph" data-ar="ضبط pH">Adjust pH</option><option value="feed" data-ar="تغذية الطحالب">Feed the algae</option><option value="other" data-ar="سبب آخر">Other</option></select></label>
+<label id="befL"><span data-ar="قراءة pH قبل الإضافة">pH before adding</span><input id="bef" type="text" inputmode="decimal" autocomplete="off"></label>
+<label><span data-ar="المادة">Item</span><select id="item"><option value="" data-ar="اختر">Choose</option><option value="urea" data-ar="يوريا">Urea</option><option value="npk" data-ar="سماد NPK">NPK fertilizer</option><option value="ammonium" data-ar="سماد أمونيوم">Ammonium fertilizer</option><option value="nitrate" data-ar="سماد نترات">Nitrate fertilizer</option><option value="phosphate" data-ar="سماد فوسفات">Phosphate fertilizer</option><option value="mgso4" data-ar="كبريتات ماغنسيوم">Magnesium sulfate</option><option value="micro" data-ar="حديد أو عناصر صغرى">Iron or micronutrients</option><option value="soda" data-ar="صودا آش">Soda ash</option><option value="bicarb" data-ar="بيكربونات صوديوم">Sodium bicarbonate</option><option value="co2" data-ar="ثاني أكسيد الكربون">CO₂</option><option value="acid" data-ar="حمض">Acid</option><option value="water" data-ar="ماء">Water</option><option value="other" data-ar="مادة أخرى">Other</option></select></label>
+<label id="otherL" hidden><span data-ar="اسم المادة">Item name</span><input id="other" maxlength="80"></label>
+<label><span data-ar="الكمية">Amount</span><input id="amt" type="text" inputmode="decimal" autocomplete="off"></label>
+<label><span data-ar="الوحدة">Unit</span><select id="unit"><option value="g" data-ar="جرام">grams</option><option value="kg" data-ar="كيلوجرام">kilograms</option><option value="mL" data-ar="مليلتر">milliliters</option><option value="L" data-ar="لتر">liters</option></select></label>
+<div class="wide"><p id="ae" class="err" role="alert"></p><button class="go" data-ar="احفظ الإضافة">Save addition</button><p id="aok" class="ok" role="status"></p></div>
+</form></div></section>
+
+<style>#clock{font-size:clamp(56px,16vw,104px);font-weight:700;line-height:1.1;direction:ltr;text-align:start;font-variant-numeric:tabular-nums;margin:0}[dir=rtl] #clock{text-align:end}#clock.over{color:var(--warn)}#track{height:16px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0 12px}#fill{height:100%;width:0;background:#e9b11c}#pips{display:flex;gap:8px;margin:0 0 16px;max-width:460px}#pips i{flex:1;height:26px;border-radius:6px;border:2px solid var(--act)}#pips i.d{background:var(--act)}#pips i.r{background:#e9b11c}#pips i.x{border-style:dashed}#hf{margin-top:18px}</style>
+<section id="h" class="band"><div class="in"><h2 id="hh">Harvest</h2><div id="pips" aria-hidden="true"></div>
+<div id="idle"><form class="f" onsubmit="return false" style="margin-bottom:16px"><label><span data-ar="مدة الحصاد">Harvest length</span><select id="plan"><option value="60" data-ar="ساعة">1 hour</option><option value="75" data-ar="ساعة وربع">1 hour 15 min</option><option value="90" data-ar="ساعة ونصف">1 hour 30 min</option></select></label></form><div class="acts"><button id="start" type="button" class="go" data-ar="ابدأ الحصاد">Start harvest</button><button id="past" type="button" data-ar="سجّل حصادًا انتهى">Record a finished harvest</button></div></div>
+<div id="run" hidden><p id="clock"></p><div id="track"><div id="fill"></div></div><p id="rt" role="status"></p><div class="acts"><button id="stop" type="button" class="go" data-ar="أنهِ الحصاد">Finish harvest</button><button id="hush" type="button" hidden data-ar="أوقف الصوت">Stop sound</button><button id="test" type="button" data-ar="جرّب الصوت">Test sound</button></div><p id="snd" style="margin-top:12px"></p></div>
+<form id="hf" class="f" novalidate hidden>
+<label><span data-ar="وقت البداية">Started</span><input id="hs" type="datetime-local"></label><label><span data-ar="وقت النهاية">Finished</span><input id="he" type="datetime-local"></label>
+<label><span data-ar="وزن العجينة الرطبة (كجم)">Wet paste weight (kg)</span><input id="kg" type="text" inputmode="decimal" autocomplete="off"><small data-ar="اتركه فارغًا إن لم تزنه بعد، وأضفه لاحقًا من سجل الأيام">Leave empty if not weighed yet and add it later under Days</small></label>
+<div class="wide"><p id="hx" class="err" role="alert"></p><div class="acts"><button class="go" data-ar="احفظ الحصاد">Save harvest</button><button id="hc" type="button" data-ar="رجوع">Back</button></div></div></form><p id="hok" class="ok" role="status"></p>
+</div></section>
+<style>#cam{position:fixed;inset:0;z-index:9;background:#06150c;color:#fff;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none}#cam[open]{display:flex;flex-direction:column}#cam video{flex:1;min-height:0;width:100%;object-fit:contain}#cam .acts{padding:16px;justify-content:center}#cam .acts button{min-height:60px;font-size:18px;border-color:#fff}#snap{background:#ffd34d;color:#10251a}</style>
+<dialog id="view" onclick="this.close()" style="border:0;padding:0;max-width:96vw;background:#06150c"><img id="bigP" alt="" style="display:block;max-width:100%;max-height:92vh"></dialog>
+<dialog id="cam" aria-label="Camera"><video id="live" autoplay playsinline muted></video><div class="acts"><button id="snap" type="button" class="go" data-ar="التقط الصورة">Take photo</button><button id="camX" type="button" data-ar="إلغاء">Cancel</button></div></dialog>
+<section class="band" style="background:light-dark(#ffe08a,#4b3a05)"><div class="in"><h2 data-ar="تقرير اليوم">Today's report</h2><p id="sum"></p><div class="acts"><a id="wa" class="btn go" target="_blank" rel="noopener" href="https://wa.me/" data-ar="أرسل على واتساب">Send on WhatsApp</a><button id="copy" type="button" data-ar="انسخ التقرير">Copy report</button></div></div></section>
+</div>
+
+<style>
+#chart{display:block;width:100%;height:220px;direction:ltr}#chart text{font:13px "Readex Pro",Tahoma,sans-serif;fill:var(--ink)}
+#days details{border-top:1px solid var(--line)}#days ul{list-style:none;margin:0;padding:0 0 12px}#days li{display:flex;flex-wrap:wrap;gap:4px 12px;align-items:center;padding:8px 0}#days .d{flex:1 1 200px}#days li button{min-height:44px;padding:6px 14px}#days img{cursor:zoom-in;width:84px;height:84px;object-fit:cover;border-radius:8px;display:block}
+</style>
+<section class="band"><div class="in"><h2 data-ar="سجل الأيام">Days</h2><p id="empty" data-ar="لا توجد سجلات بعد.">Nothing recorded yet.</p><svg id="chart" role="img" aria-label="pH over recent readings" hidden></svg><div id="days"></div></div></section>
+<script src="config.js"></script>
+<script>
+{
+const $=i=>document.getElementById(i),H=36e5,S=(t,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
+const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
+const L={phLow:7,phHigh:8.5},people=PEOPLE.map(p=>p.id),cols=['readings','additions','harvests'];
+let ar=/^ar/.test(navigator.language),state='load',sending=false,hid=null,pin=get('pin',''),locked=!!ENDPOINT&&!pin;
+try{const l=localStorage.getItem('lang');if(l)ar=l==='ar'}catch{}
+const shots={photo3:null,photo:null,photo2:null},saved={readings:{},additions:{},harvests:{}},pend={},open=new Set(),seen={},gone=new Set();
+// Entries wait in box, kept on this phone, until the shared log confirms them
+const box=get('outbox',{});
+const t=(e,a)=>ar?a:e,has=v=>v!==null&&v!==undefined&&v!=='';
+const statics=[...document.querySelectorAll('[data-ar]')].map(e=>[e,e.textContent,e.dataset.ar]);
+const items=[...$('item').options],phItems=['','soda','bicarb','co2','acid','other'],feedNot=['soda','co2','acid','water'];
+const label=(id,v)=>(id==='item'?items:[...$(id).options]).find(o=>o.value===v)?.textContent||v||'';
+const fmt=(n,o)=>new Date(n).toLocaleString(ar?'ar-EG':'en-GB',o),hour=n=>fmt(n,{hour:'2-digit',minute:'2-digit'}),dayName=n=>fmt(n,{weekday:'long',day:'numeric',month:'long'});
+const day=n=>new Date(n).toDateString(),today=()=>day(Date.now());
+const loc=n=>{const d=new Date(n);return new Date(n-d.getTimezoneOffset()*6e4).toISOString().slice(0,16)};
+const num=s=>{s=String(s).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d)).replace(/[٫,،]/g,'.');return s===''?null:/^\d+(\.\d+)?$/.test(s)?+s:NaN};
+const newId=n=>n.toString(36)+Math.random().toString(36).slice(2,7);
+const all=c=>{const o={...saved[c]};for(const k in box)if(k.startsWith(c+'/'))o[k.slice(c.length+1)]=box[k];return Object.entries(o).filter(([id,d])=>d&&typeof d.at==='number'&&!gone.has(c+'/'+id)).map(([id,d])=>({...d,id,col:c})).sort((a,b)=>b.at-a.at)};
+const running=()=>all('harvests').find(x=>!x.end);
+
+// Every call goes to the Google script in the manager's account
+async function api(q){
+ if(!ENDPOINT||!pin)throw {code:'off'};
+ const c=new AbortController,w=setTimeout(()=>c.abort(),6e4);
+ try{const r=await (await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({...q,pin}),signal:c.signal})).json();
+  if(r.ok)return r;if(r.error==='pin'){pin='';put('pin','');locked=true;$('ge').textContent=t('The PIN is not correct.','الرقم السري غير صحيح.');show()}throw {code:r.error}}finally{clearTimeout(w)}
+}
+// Photos wait in the phone's own database, so closing the page does not lose them
+const idb=new Promise((ok,no)=>{const q=indexedDB.open('raceway',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>ok(q.result);q.onerror=no});idb.catch(()=>{});
+const shelf=async(m,...a)=>{const o=(await idb).transaction('photos',m==='put'||m==='delete'?'readwrite':'readonly').objectStore('photos');return new Promise((ok,no)=>{const q=o[m](...a);q.onsuccess=()=>ok(q.result);q.onerror=no})};
+const keep=(k,b)=>{pend[k]={blob:b};shelf('put',b,k).catch(()=>{})},drop=k=>{delete pend[k];shelf('delete',k).catch(()=>{})};
+const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
+let again=false;
+async function send(){
+ if(sending){again=true;return}if(!ENDPOINT||!pin)return;sending=true;again=false;let k;
+ try{
+  while(k=Object.keys(box)[0]){const d=box[k],[c,i]=k.split('/');const r=await api({action:'save',col:c,id:i,data:d});saved[c][i]=r.data;if(box[k]===d)delete box[k];put('outbox',box);state='ok'}
+  for(k of Object.keys(pend)){const [i,f]=k.split(':'),p=pend[k];if(!p)continue;try{const r=await api({action:'photo',col:'readings',id:i,field:f,b64:await b64(p.blob)});saved.readings[i]=r.data;if(pend[k]===p)drop(k)}catch(e){if(e?.code==='missing')drop(k);else throw e}show()}
+ }catch{}
+ sending=false;show();if(again)send();
+}
+const store=(c,id,d)=>{box[c+'/'+id]=d;put('outbox',box);show();send()};
+async function load(){
+ if(!ENDPOINT){state='off';return show()}if(!pin)return show();
+ try{const r=await api({action:'list'});for(const c of cols)saved[c]=r[c]||{};put('cache',saved);state='ok'}catch(e){if(e?.code!=='pin'&&state!=='ok')state='off'}show();
+}
+$('gf').onsubmit=e=>{e.preventDefault();pin=String($('pin').value).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!pin)return;$('ge').textContent=t('Checking…','جارٍ التحقق…');
+ api({action:'list'}).then(r=>{for(const c of cols)saved[c]=r[c]||{};put('cache',saved);put('pin',pin);state='ok';locked=false;$('pin').value='';$('ge').textContent='';show();send()}).catch(e=>{if(e?.code!=='pin'){pin='';$('ge').textContent=t('No connection. Try again.','لا يوجد اتصال. حاول مرة أخرى.')}})};
+const shrink=f=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onerror=no;i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};i.src=u});
+
+const urgent=r=>r.paddle==='off'||r.ph<6||r.ph>9.5||r.temp>35;
+const line=x=>{
+ if(x.col==='readings')return ['pH '+x.ph,has(x.temp)&&x.temp+' °C',has(x.no2)&&'NO₂ '+x.no2+t(' mg/L',' ملجم/لتر'),has(x.depth)&&t('depth ','العمق ')+x.depth+t(' cm',' سم'),x.paddle==='off'&&t('paddlewheel stopped','البدّال متوقف'),x.notes].filter(Boolean).join(t(', ','، '));
+ if(x.col==='additions')return (x.item==='other'?x.name:label('item',x.item))+' '+x.amount+' '+label('unit',x.unit)+(x.why==='ph'?t(', to adjust pH','، لضبط pH')+(has(x.before)?t(' from ',' من ')+x.before:''):'');
+ return t('Harvest ','حصاد ')+(x.end?hour(x.at)+' – '+hour(x.end)+t(', ','، ')+Math.round((x.end-x.at)/6e4)+t(' min',' دقيقة')+t(', ','، ')+(has(x.kg)?x.kg+t(' kg',' كجم'):t('not weighed','لم يوزن')):hour(x.at)+t(' (running)',' (جارٍ)'));
+};
+const ofDay=d=>cols.map(c=>all(c).filter(x=>day(x.at)===d)),kgs=h=>Math.round(h.reduce((s,x)=>s+(x.kg||0),0)*100)/100;
+const brief=([r,a,h])=>[r.length&&'pH '+r[0].ph,r.length&&has(r[0].temp)&&r[0].temp+' °C',t(`additions: ${a.length}`,`الإضافات: ${a.length}`),t(`harvests: ${h.length}`,`الحصاد: ${h.length}`),kgs(h)&&kgs(h)+t(' kg wet paste',' كجم عجينة رطبة')].filter(Boolean).join(t(', ','، '));
+const report=()=>{const g=ofDay(today());return [t('Raceway report ','تقرير الحوض ')+dayName(Date.now()),$('who').value,brief(g),'',...g.flat().sort((a,b)=>a.at-b.at).map(x=>hour(x.at)+'  '+line(x)+(x.photo||x.photo3||x.photo2||pend[x.id+':photo']||pend[x.id+':photo3']||pend[x.id+':photo2']?t(' (photos in log)',' (الصور في السجل)'):''))].join('\n')};
+
+function draw(){
+ const c=$('chart'),d=all('readings').filter(r=>typeof r.ph==='number').slice(0,30).reverse();c.replaceChildren();c.hidden=d.length<2;if(c.hidden)return;
+ const w=c.clientWidth,h=220,v=d.map(r=>r.ph),lo=Math.floor(Math.min(6.5,...v)),hi=Math.ceil(Math.max(9,...v)),y=n=>h-28-(n-lo)/(hi-lo)*(h-50),a=d[0].at,b=d[d.length-1].at,x=n=>44+(n-a)/((b-a)||1)*(w-84),o={day:'numeric',month:'short'};
+ S('rect',{x:36,y:y(L.phHigh),width:w-36,height:y(L.phLow)-y(L.phHigh),fill:'var(--soft)'},c);
+ for(let n=lo;n<=hi;n++)S('text',{x:4,y:y(n)+4},c).textContent=n;S('text',{x:24,y:14},c).textContent='pH';
+ S('polyline',{points:d.map(r=>x(r.at)+','+y(r.ph)).join(' '),fill:'none',stroke:'var(--act)','stroke-width':3},c);
+ d.forEach(r=>S('circle',{cx:x(r.at),cy:y(r.ph),r:5,fill:'var(--act)'},c));
+ S('text',{x:40,y:h-4},c).textContent=fmt(a,o);S('text',{x:w-4,y:h-4,'text-anchor':'end'},c).textContent=fmt(b,o);
+}
+const btn=(x,f)=>{const b=document.createElement('button');b.type='button';b.textContent=x;b.onclick=()=>f(b);return b};
+function row(x){
+ const li=document.createElement('li'),s=document.createElement('span');s.className='d';s.dir='auto';s.textContent=hour(x.at)+' · '+line(x)+(x.who?' · '+x.who:'');
+ const pics=[['photo3',t('Sample bottle','زجاجة العينة')],['photo',t('Water test strip','شريط فحص الماء')],['photo2',t('Paddlewheel','البدّال')]];
+ li.append(s);
+ for(const [f,n] of pics){const k=x.id+':'+f;if(pend[k]){li.append(n+t(': photo waiting to send',': الصورة تنتظر الإرسال'));continue}if(!x[f])continue;
+  if(seen[k]){const i=new Image;i.src=seen[k];i.alt=n;i.onclick=()=>{$('bigP').src=i.src;$('view').showModal()};li.append(i)}
+  else li.append(btn(t('Show: ','عرض: ')+n,async b=>{b.disabled=true;try{const r=await api({action:'getphoto',col:'readings',id:x.id,field:f});seen[k]='data:image/jpeg;base64,'+r.b64;show()}catch{b.disabled=false;b.textContent=t('Could not open. Try again','تعذر الفتح. حاول مرة أخرى')}}))}
+ if(x.col==='harvests'&&x.end)li.append(btn(t('Edit','تعديل'),()=>{if($('entry').hidden){$('ask').scrollIntoView();return}form(x);$('h').scrollIntoView()}));
+ let armed=0;li.append(btn(t('Delete','حذف'),async b=>{if(!armed){armed=1;b.textContent=t('Tap again to delete','اضغط مرة أخرى للحذف');setTimeout(()=>{armed=0;b.textContent=t('Delete','حذف')},4000);return}
+  const k=x.col+'/'+x.id;b.disabled=true;try{if(saved[x.col][x.id])await api({action:'delete',col:x.col,id:x.id});gone.add(k);delete box[k];['photo','photo2','photo3'].forEach(f=>drop(x.id+':'+f));put('outbox',box);show()}catch{b.disabled=false;b.textContent=t('Could not delete','تعذر الحذف')}}));
+ return li;
+}
+// Alarm: phones allow sound only after a tap on this page
+let ac=null;
+const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(tick).catch(()=>{})}catch{}};
+const beep=()=>{try{navigator.vibrate?.(400)}catch{}if(ac?.state!=='running')return;[0,.22,.44].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.5,n);g.gain.setValueAtTime(0,n+.15);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.16)})};
+addEventListener('pointerdown',()=>{if(running())wake()});
+function tick(){
+ const r=running();if(!r)return;const s=Math.max(0,Date.now()-r.at)/1000,p=(r.mins||60)*60,left=p-s,a=Math.floor(Math.abs(left)),z=n=>String(n).padStart(2,'0'),over=left<0;
+ $('clock').textContent=(over?'+':'')+(a>=3600?Math.floor(a/3600)+':':'')+z(Math.floor(a/60)%60)+':'+z(a%60);$('clock').className=over?'over':'';$('fill').style.width=Math.min(100,s/p*100)+'%';
+ const ring=over&&-left<300&&get('hushed',null)!==r.id;if(ring)beep();$('hush').hidden=!ring;$('test').hidden=over;
+ const note=over?'':ac?.state==='running'?t('The alarm will sound here if this page stays open and the screen stays on. Also set a phone alarm for ','سيعمل التنبيه هنا إذا بقيت الصفحة مفتوحة والشاشة مضاءة. اضبط أيضًا منبه الهاتف على ')+hour(r.at+p*1000)+'.':t('Tap "Test sound" to turn the alarm on.','اضغط "جرّب الصوت" لتشغيل التنبيه.');if($('snd').textContent!==note)$('snd').textContent=note;
+ const m=over?t('Time is up. Finish the harvest.','انتهى الوقت. أنهِ الحصاد.'):t(`Time left. Started ${hour(r.at)}, ends ${hour(r.at+p*1000)}.`,`الوقت المتبقي. بدأ ${hour(r.at)} وينتهي ${hour(r.at+p*1000)}.`);if($('rt').textContent!==m)$('rt').textContent=m;
+}
+function show(){
+ document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
+ statics.forEach(([e,en,a])=>e.textContent=ar?a:en);$('lang').textContent=ar?'English':'العربية';$('gate').hidden=!locked;$('ask').hidden=locked||!$('entry').hidden;$('entry').classList.toggle('shut',locked);
+ $('names').replaceChildren(...PEOPLE.map(p=>{const b=btn(ar?p.ar:p.en,()=>pick(p.id));b.className='go';return b}),btn(t('Someone else','شخص آخر'),()=>pick('')));
+ const g=ofDay(today()),[r,a,h]=g,last=all('readings')[0],run=running(),done=h.filter(x=>x.end).length;
+ $('big').textContent=last?'pH '+last.ph+(has(last.temp)?' · '+last.temp+'°C':''):'pH –';
+ $('when').textContent=state==='load'?t('Loading the log…','جارٍ تحميل السجل…'):state==='off'?t('No connection to the log. Entries are kept on this phone.','لا يوجد اتصال بالسجل. تُحفظ البيانات على هذا الهاتف.'):last?t('Last reading ','آخر قراءة ')+fmt(last.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('No reading yet.','لا توجد قراءة بعد.');
+ $('n1').textContent=r.length;$('n2').textContent=a.length;$('n3').textContent=done;
+ const next=run?3:!r.length?1:!a.length?2:done<3?3:0;[1,2,3].forEach(i=>$('j'+i).className=i===next?'now':'');
+ const w=Object.keys(box).length+Object.keys(pend).length;$('sync').textContent=w?t(`${w} kept on this phone, not sent yet.`,`${w} محفوظة على الهاتف ولم تُرسل بعد.`):state==='ok'?t('Everything is sent.','تم إرسال كل شيء.'):'';$('retry').hidden=!w;
+ const n=done+1;$('hh').textContent=run||n<=6?t(`Harvest ${n}`,`الحصاد رقم ${n}`):t('6 harvests done today','تم 6 مرات حصاد اليوم');
+ $('pips').innerHTML=Array.from({length:Math.max(6,h.length)},(_,i)=>`<i class="${i<done?'d':run&&i===done?'r':i>2?'x':''}"></i>`).join('');
+ const f=!$('hf').hidden;$('idle').hidden=!!run||f;$('run').hidden=!run||f;tick();
+ $('sum').textContent=brief(g);$('wa').href='https://wa.me/?text='+encodeURIComponent(report());
+ const every=cols.flatMap(all).sort((p,q)=>q.at-p.at),days=[...new Set(every.map(x=>day(x.at)))].slice(0,30);$('empty').hidden=days.length>0||state==='load';
+ $('days').replaceChildren(...days.map((d,i)=>{const e=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('b'),u=document.createElement('ul'),x=every.filter(x=>day(x.at)===d);b.textContent=dayName(x[0].at);s.append(b,' · '+brief(ofDay(d)));u.append(...x.map(row));e.open=open.has(d)||(i===0&&!open.has('-'+d));e.ontoggle=()=>{open[e.open?'add':'delete'](d);open[e.open?'delete':'add']('-'+d)};e.append(s,u);return e}));
+ draw();due();
+}
+// After a pH adjustment, ask for a new pH reading one hour later
+function due(){const a=all('additions').find(x=>x.why==='ph'&&day(x.at)===today()),w=a&&!all('readings').some(x=>x.at>a.at+50*6e4),n=w&&Date.now()>=a.at+H;$('due').hidden=!w;$('due').style.color=n?'var(--warn)':'';
+ const m=!w?'':n?t('Measure pH again now, to check the adjustment.','أعد قياس pH الآن للتأكد من الضبط.'):t('pH was adjusted. Measure it again at ','تم ضبط pH. أعد القياس الساعة ')+hour(a.at+H)+'.';if($('due').textContent!==m)$('due').textContent=m;if(n&&!running()){$('j2').className=$('j3').className='';$('j1').className='now'}}
+setInterval(due,2e4);
+const person=()=>{const w=$('who').value,m=people.includes(w);$('ask').hidden=true;$('entry').hidden=false;$('whoL').hidden=m;$('as').hidden=!m;{const p=PEOPLE.find(p=>p.id===w);$('asName').textContent=p?ar?p.ar:p.en:w}put('me',{who:w,day:today()});show();reason()};
+const pick=n=>{$('who').value=n;$('who').dispatchEvent(new Event('input',{bubbles:true}));person();if(!n)$('who').focus()};
+
+$('change').onclick=()=>{$('ask').hidden=false;$('entry').hidden=true;put('me',null);show()};
+$('who').addEventListener('input',()=>{if($('entry').hidden)person();else put('me',{who:$('who').value,day:today()})});
+$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('lang',ar?'ar':'en')}catch{}show();say(camMsg);if(!$('entry').hidden)person()};
+$('retry').onclick=send;addEventListener('online',send);setInterval(()=>{if(Object.keys(box).length+Object.keys(pend).length)send()},6e4);setInterval(load,3e5);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(tick,1000);
+$('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('copy').textContent=t('Copied','تم النسخ')}catch{$('copy').textContent=t('Could not copy','تعذر النسخ')}};
+const named=()=>{const w=$('who').value.trim();if(!w){$('who').focus();$('who').scrollIntoView({block:'center'})}return w},noName=()=>t('Type your name at the top first.','اكتب اسمك بالأعلى أولًا.');
+const check=(e,i,v,lo,hi,need)=>{if(v===null&&!need)return true;if(v!==null&&v>=lo&&v<=hi)return true;$(e).textContent=t(`Enter a number from ${lo} to ${hi} here.`,`أدخل رقمًا من ${lo} إلى ${hi} هنا.`);const d=$(i).closest('details');if(d)d.open=true;$(i).focus();return false};
+
+for(const [f,v] of [['photo3','prev3'],['photo','prev'],['photo2','prev2']])$(f).onchange=async()=>{const x=$(f).files[0];shots[f]=null;$(v).hidden=true;$('me').textContent='';if(!x)return;try{const b=await shrink(x);if($(f).files[0]!==x)return;shots[f]=b;$(v).src=URL.createObjectURL(b);$(v).hidden=false}catch{$(f).value='';$('me').textContent=t('This photo could not be opened. Take it again.','تعذر فتح الصورة. صوّرها مرة أخرى.')}};
+// Phones open their own camera; a computer uses the live camera in the page
+const views={photo3:'prev3',photo:'prev',photo2:'prev2'},drafts=['ph','temp','paddle','depth','notes'];
+let stream=null,target='',nocam=false,camMsg='';
+const say=m=>{camMsg=m;$('camN').hidden=!m;$('camN').textContent=m?t('The camera could not open. Take the photo with the phone camera, then tap "Choose from photos".','تعذر فتح الكاميرا. صوّر بكاميرا الهاتف ثم اضغط "اختر من الصور".'):''};
+const file=(f,cam)=>{const i=$(f);if(cam)i.setAttribute('capture','environment');else i.removeAttribute('capture');i.click()};
+const shut=()=>{stream?.getTracks().forEach(x=>x.stop());stream=null;$('live').srcObject=null;if($('cam').open)$('cam').close()};
+async function cam(f){
+ if(matchMedia('(pointer:coarse)').matches||nocam||!navigator.mediaDevices?.getUserMedia)return file(f,true);
+ try{stream=await navigator.mediaDevices.getUserMedia({video:{facingMode:{ideal:'environment'},width:{ideal:1920}}});say('');target=f;$('live').srcObject=stream;$('cam').showModal()}
+ catch{nocam=true;say('no');file(f,true)}
+}
+$('snap').onclick=()=>{const v=$('live'),c=document.createElement('canvas');if(!v.videoWidth)return;const k=Math.min(1,1600/Math.max(v.videoWidth,v.videoHeight)),f=target;c.width=v.videoWidth*k;c.height=v.videoHeight*k;c.getContext('2d').drawImage(v,0,0,c.width,c.height);c.toBlob(b=>{shut();if(!b)return;$(f).value='';shots[f]=b;$(views[f]).src=URL.createObjectURL(b);$(views[f]).hidden=false},'image/jpeg',.9)};
+$('camX').onclick=shut;$('cam').addEventListener('close',shut);
+for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>cam(b.dataset.cam);
+for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>file(b.dataset.pick,false);
+// Android may close the page while its camera is open, so typed numbers are kept
+$('mf').addEventListener('input',()=>put('draft',{at:Date.now(),v:drafts.map(i=>$(i).value)}));
+{const d=get('draft',null);if(d&&Date.now()-d.at<36e5)drafts.forEach((i,n)=>{if(d.v[n])$(i).value=d.v[n]})}
+$('mf').onsubmit=e=>{e.preventDefault();$('me').textContent=$('mok').textContent='';$('call').hidden=true;const who=named();if(!who){$('me').textContent=noName();return}
+ const r={at:Date.now(),who,ph:num($('ph').value),temp:num($('temp').value),depth:num($('depth').value),paddle:$('paddle').value,notes:$('notes').value.trim()};
+ if(!check('me','ph',r.ph,0,14,1)||!check('me','temp',r.temp,0,60,1)||!check('me','depth',r.depth,1,100))return;
+ if(['photo','photo2','photo3'].some(f=>$(f).files[0]&&!shots[f])){$('me').textContent=t('The photo is still loading. Save again in a moment.','الصورة ما زالت تُحمَّل. احفظ بعد لحظة.');return}
+ const id=newId(r.at),b={...shots};$('mf').reset();shots.photo=shots.photo2=shots.photo3=null;$('prev').hidden=$('prev3').hidden=true;$('prev2').hidden=true;$('call').hidden=!urgent(r);
+ $('mok').textContent=t('Readings recorded.','تم تسجيل القراءات.');
+ for(const f in b)if(b[f])keep(id+':'+f,b[f]);put('draft',null);store('readings',id,r);reason()};
+// Only the items that fit the chosen reason are listed
+let auto='';
+const reason=()=>{const w=$('why').value,v=$('item').value,l=items.filter(o=>w==='ph'?phItems.includes(o.value):w==='feed'?!feedNot.includes(o.value):true);$('item').replaceChildren(...l);$('item').value=l.some(o=>o.value===v)?v:'';$('befL').hidden=w!=='ph';const p=all('readings')[0];if(w==='ph'&&['',auto].includes($('bef').value)&&p&&day(p.at)===today())$('bef').value=auto=String(p.ph);kind()};
+$('why').onchange=reason;
+const kind=()=>{$('otherL').hidden=$('item').value!=='other'};$('item').onchange=()=>{kind();if($('item').value==='water')$('unit').value='L'};
+$('af').onsubmit=e=>{e.preventDefault();$('ae').textContent=$('aok').textContent='';const who=named();if(!who){$('ae').textContent=noName();return}
+ const x={at:Date.now(),who,why:$('why').value,before:$('why').value==='ph'?num($('bef').value):null,item:$('item').value,name:$('other').value.trim(),amount:num($('amt').value),unit:$('unit').value};
+ if(!x.item||(x.item==='other'&&!x.name)){$('ae').textContent=t('Choose the item you added.','اختر المادة التي أضفتها.');$(x.item?'other':'item').focus();return}
+ if(!check('ae','bef',x.before,0,14,x.why==='ph'))return;
+ if(!check('ae','amt',x.amount,0.01,100000,1))return;
+ $('aok').textContent=t('Recorded: ','تم التسجيل: ')+line({...x,col:'additions'})+(x.why==='ph'?t('. Measure pH again at ','. أعد قياس pH الساعة ')+hour(x.at+H)+'.':'');$('af').reset();store('additions',newId(x.at),x);reason()};
+function form(x){hid=x?x.id:null;const n=Date.now();$('hs').value=loc(x?x.at:n-H);$('he').value=loc(x?.end||n);$('kg').value=x&&has(x.kg)?x.kg:'';$('hx').textContent=$('hok').textContent='';$('hf').hidden=false;show();$('kg').focus()}
+$('start').onclick=()=>{$('hok').textContent='';const who=named();if(!who){$('hok').textContent=noName();return}if(running())return;wake();const n=Date.now();store('harvests',newId(n),{at:n,end:null,mins:+$('plan').value,kg:null,who})};
+$('stop').onclick=()=>{put('hushed',running().id);form(running())};$('hush').onclick=()=>{put('hushed',running().id);tick()};$('test').onclick=()=>{wake();setTimeout(beep,150)};$('past').onclick=()=>form();$('hc').onclick=()=>{$('hf').hidden=true;show()};
+$('hf').onsubmit=e=>{e.preventDefault();$('hx').textContent='';const who=named();if(!who){$('hx').textContent=noName();return}
+ const old=all('harvests').find(x=>x.id===hid),kg=num($('kg').value);let a=new Date($('hs').value).getTime(),b=new Date($('he').value).getTime();
+ // Keep exact seconds when the shown minute was not edited
+ if(old&&loc(old.at)===$('hs').value)a=old.at;if(b===a||(b<a&&loc(a)===$('he').value))b=a+1000;
+ if(!(b>a)||b-a>12*H||b>Date.now()+6e4){$('hx').textContent=t('Check the start and finish times.','راجع وقت البداية والنهاية.');return}
+ if(!check('hx','kg',kg,0,500))return;
+ const id=old?old.id:newId(a);$('hf').hidden=true;$('hok').textContent=t('Harvest saved.','تم حفظ الحصاد.');store('harvests',id,{at:a,end:b,mins:old?.mins||null,kg,who:old?.who||who})};
+
+const me=get('me',null);if(me&&me.who&&me.day===today()){$('who').value=me.who;person()}else show();
+const ro=new ResizeObserver(draw);ro.observe($('days'));
+(async()=>{
+ const c=get('cache',null);if(c)for(const k of cols)saved[k]=c[k]||{};
+ try{const ks=await shelf('getAllKeys'),vs=await shelf('getAll');ks.forEach((k,i)=>{pend[k]=pend[k]||{blob:vs[i]}})}catch{}
+ show();await load();send();
+})();
+if('serviceWorker' in navigator&&location.protocol==='https:')navigator.serviceWorker.register('sw.js').catch(()=>{});
+}
+</script>
+</body>
+</html>
