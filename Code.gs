@@ -1,6 +1,6 @@
 /* ECUBED raceway log: receives entries from the web page and keeps them in this Google Sheet.
    First run "setup" once. Then Deploy > New deployment > Web app,
-   Execute as: Me, Who has access: Anyone. The PIN is in the Settings tab. */
+   Execute as: Me, Who has access: Anyone. People sign in with the IDs in the Users tab. */
 var TZ = 'Africa/Cairo';
 var PHOTOS = { photo3: 'bottle', photo: 'strip', photo2: 'paddlewheel' };
 // For each tab: its columns, and the only fields accepted from the page
@@ -27,9 +27,57 @@ function setup() {
   var s = ss.getSheetByName('Settings');
   if (!s) {
     s = ss.insertSheet('Settings');
-    var pin = String(10000000 + Math.floor(Math.random() * 90000000));
-    s.getRange(1, 1, 2, 2).setValues([['PIN for technicians', "'" + pin], ['Photo folder', "'" + DriveApp.createFolder('ECUBED raceway photos').getId()]]);
+    s.getRange(1, 1, 2, 2).setValues([['', ''], ['Photo folder', "'" + DriveApp.createFolder('ECUBED raceway photos').getId()]]);
+  } else s.getRange(1, 1, 1, 2).setValues([['', '']]);
+  if (!ss.getSheetByName('Users')) {
+    var u = ss.insertSheet('Users');
+    u.getRange(1, 1, 200, 7).setNumberFormat('@');
+    u.getRange(1, 1, 3, 7).setValues([['ID', 'Name', 'Role', 'Active', 'New password', 'Status', 'Key (do not edit)'],
+      ['1001', 'البراء', 'Manager', 'Yes', '', 'No password yet', ''], ['1002', 'مؤمن', 'Technician', 'Yes', '', 'No password yet', '']]);
+    u.getRange(1, 1, 1, 7).setFontWeight('bold'); u.setFrozenRows(1); u.hideColumns(7);
   }
+  if (!PropertiesService.getScriptProperties().getProperty('secret')) PropertiesService.getScriptProperties().setProperty('secret', Utilities.getUuid() + Utilities.getUuid());
+}
+/* ---------- people ---------- */
+// Arabic digits count as the same digits
+function norm(v) { return String(v === null || v === undefined ? '' : v).trim().replace(/[٠-٩]/g, function (d) { return '٠١٢٣٤٥٦٧٨٩'.indexOf(d); }); }
+function hex(b) { return b.map(function (x) { return ('0' + (x & 255).toString(16)).slice(-2); }).join(''); }
+function hash(pw, salt) {
+  var h = salt + pw;
+  for (var i = 0; i < 300; i++) h = hex(Utilities.computeDigest(Utilities.DigestAlgorithm.SHA_256, h + salt, Utilities.Charset.UTF_8));
+  return h;
+}
+// A password typed in the Users tab is replaced by a key that cannot be read back
+function absorb() {
+  var s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Users'), n = s ? s.getLastRow() : 0; if (n < 2) return;
+  s.getRange(2, 1, n - 1, 7).getValues().forEach(function (v, i) {
+    var pw = norm(v[4]); if (!pw) return;
+    if (pw.length < 6) { s.getRange(i + 2, 5, 1, 2).setValues([['', 'Too short: use 6 or more characters']]); return; }
+    var salt = Utilities.getUuid();
+    s.getRange(i + 2, 5, 1, 3).setValues([['', 'Password set ' + ymd(Date.now()) + ' ' + hm(Date.now()), salt + ':' + hash(pw, salt)]]);
+  });
+}
+function onEdit(e) { if (e && e.range && e.range.getSheet().getName() === 'Users') absorb(); }
+function user(id) {
+  var s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Users'), n = s ? s.getLastRow() : 0; id = norm(id).toLowerCase(); if (n < 2 || !id) return null;
+  var v = s.getRange(2, 1, n - 1, 7).getValues().filter(function (x) { return norm(x[0]).toLowerCase() === id; })[0];
+  if (!v || !v[6] || String(v[3]).trim().toLowerCase() !== 'yes') return null;
+  return { id: norm(v[0]), name: String(v[1]).trim() || norm(v[0]), manager: String(v[2]).trim().toLowerCase() === 'manager', key: String(v[6]) };
+}
+function sign(u, exp) { return hex(Utilities.computeHmacSha256Signature(u.id + '~' + exp + '~' + u.key, PropertiesService.getScriptProperties().getProperty('secret'))); }
+function login(q) {
+  var id = norm(q.id).toLowerCase().slice(0, 40), c = CacheService.getScriptCache(), k = 'fail' + id, f = +(c.get(k) || 0);
+  if (f >= 5) return { ok: false, error: 'wait' };
+  absorb();
+  var u = user(id), p = u ? u.key.split(':') : ['x', ''], h = hash(norm(q.password).slice(0, 100), p[0]);
+  if (!u || h !== p[1]) { c.put(k, String(f + 1), 600); return { ok: false, error: 'login' }; }
+  c.remove(k);
+  var exp = Date.now() + 30 * 864e5;
+  return { ok: true, token: encodeURIComponent(u.id) + '~' + exp + '~' + sign(u, exp), me: { id: u.id, name: u.name, manager: u.manager } };
+}
+function who(token) {
+  var p = String(token || '').split('~'), u = p.length === 3 && +p[1] > Date.now() ? user(decodeURIComponent(p[0])) : null;
+  return u && sign(u, p[1]) === p[2] ? u : null;
 }
 function setting(row) { var s = SpreadsheetApp.getActiveSpreadsheet().getSheetByName('Settings'); return s ? String(s.getRange(row, 2).getValue()).trim() : ''; }
 function tab(c) {
@@ -65,10 +113,11 @@ function photoFolder(day) {
   return f.hasNext() ? f.next() : root.createFolder(day);
 }
 function handle(q) {
-  var pin = setting(1);
-  if (!pin || String(q.pin || '') !== pin) { Utilities.sleep(1000); return { ok: false, error: 'pin' }; }
+  if (q.action === 'login') return login(q);
+  var me = who(q.token);
+  if (!me) return { ok: false, error: 'auth' };
   if (q.action === 'list') {
-    var out = { ok: true };
+    var out = { ok: true, me: { id: me.id, name: me.name, manager: me.manager } };
     Object.keys(TABS).forEach(function (c) {
       var s = tab(c), n = s.getLastRow(), k = Math.min(400, n - 1), w = TABS[c].head.length; out[c] = {};
       if (k > 0) s.getRange(n - k + 1, w - 1, k, 2).getValues().forEach(function (r) { try { out[c][r[0]] = JSON.parse(r[1]); } catch (e) {} });
@@ -77,8 +126,11 @@ function handle(q) {
   }
   if (!TABS.hasOwnProperty(q.col) || !/^[a-z0-9]{6,40}$/.test(String(q.id))) return { ok: false, error: 'bad' };
   var c = q.col, s = tab(c), r = find(s, c, q.id), old = r ? readRow(s, c, r) : null;
+  var mine = me.manager || !old || old.who === me.name;
+  if (q.action !== 'getphoto' && !mine) return { ok: false, error: 'notyours' };
   if (q.action === 'save') {
     var d = clean(c, q.data || {});
+    d.who = old ? old.who : me.name;
     // Photo ids are set only here, so the page can never point at another Drive file
     if (c === 'readings') Object.keys(PHOTOS).forEach(function (k) { d[k] = old && old[k] || ''; });
     writeRow(s, c, r, q.id, d);
@@ -87,7 +139,7 @@ function handle(q) {
   if (!old) return q.action === 'delete' ? { ok: true } : { ok: false, error: 'missing' };
   if (q.action === 'delete') {
     var ss = SpreadsheetApp.getActiveSpreadsheet(), x = ss.getSheetByName('Deleted') || ss.insertSheet('Deleted');
-    x.getRange(x.getLastRow() + 1, 1, 1, 4).setValues([[ymd(Date.now()) + ' ' + hm(Date.now()), TABS[c].name, "'" + q.id, JSON.stringify(old)]]);
+    x.getRange(x.getLastRow() + 1, 1, 1, 5).setValues([[ymd(Date.now()) + ' ' + hm(Date.now()), TABS[c].name, "'" + q.id, JSON.stringify(old), 'Deleted by ' + me.name]]);
     s.deleteRow(r);
     return { ok: true };
   }

@@ -39,12 +39,11 @@ button,.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1px soli
 </div></header>
 
 <style>#ask .btns button{flex:1 1 200px;justify-content:center;min-height:64px;font-size:20px}#bar{background:var(--soft);padding-block:12px}#bar .in{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center}#bar button{min-height:44px;padding:6px 14px}#sync{flex:1 1 220px}.shut{display:none}</style>
-<section id="gate" class="band" hidden><div class="in"><h2 data-ar="اكتب الرقم السري">Enter the PIN</h2><p data-ar="اطلبه من المسؤول. تكتبه مرة واحدة على هذا الهاتف.">Ask the manager for it. You enter it once on this phone.</p><form id="gf" class="f"><label><span data-ar="الرقم السري">PIN</span><input id="pin" type="password" inputmode="numeric" autocomplete="off" maxlength="40"></label><div class="wide"><p id="ge" class="err" role="alert"></p><button class="go" data-ar="دخول">Open the log</button></div></form></div></section>
-<section id="ask" class="band"><div class="in"><h2 data-ar="من أنت؟">Who are you?</h2><div class="acts btns" id="names"></div></div></section>
-
+<style>#gate form{max-width:420px;grid-template-columns:minmax(0,1fr)}#gate input{min-height:58px;font-size:20px}#gate .go{width:100%;justify-content:center;min-height:58px;font-size:18px}#peek{border:0;padding:4px 0;min-height:44px;text-decoration:underline}</style>
+<section id="gate" class="band" hidden><div class="in"><h2 data-ar="تسجيل الدخول">Sign in</h2><form id="gf" class="f" novalidate><label><span data-ar="رقم المستخدم (ID)">User ID</span><input id="uid" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40"></label><label><span data-ar="كلمة المرور">Password</span><input id="upw" name="password" type="password" autocomplete="current-password" maxlength="100"></label><div><button id="peek" type="button" aria-pressed="false" data-ar="أظهر كلمة المرور">Show password</button><p id="ge" class="err" role="alert"></p><button class="go" id="gob" data-ar="دخول">Sign in</button></div><p data-ar="إذا نسيت كلمة المرور فاتصل بالمسؤول.">Forgot your password? Call the manager.</p></form></div></section>
 
 <div id="entry" hidden>
-<div id="bar" class="band"><div class="in"><span id="as"><span data-ar="الاسم:">Name:</span> <b id="asName"></b></span><label id="whoL"><span data-ar="اكتب اسمك">Type your name</span> <input id="who" autocomplete="name" maxlength="60" style="min-height:46px;padding:8px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)"></label><button id="change" type="button" data-ar="تغيير">Change</button><span id="sync" role="status"></span><button id="retry" type="button" hidden data-ar="أرسل الآن">Send now</button></div></div>
+<div id="bar" class="band"><div class="in"><span id="as"><span data-ar="الاسم:">Name:</span> <b id="asName"></b></span><input id="who" type="hidden"><button id="change" type="button" data-ar="تسجيل الخروج">Sign out</button><span id="sync" role="status"></span><button id="retry" type="button" hidden data-ar="أرسل الآن">Send now</button></div></div>
 <style>
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 20px}
 .f label{display:block;font-weight:500}.f small{display:block;font-weight:400;font-size:14px;line-height:1.4}
@@ -107,8 +106,8 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{disp
 {
 const $=i=>document.getElementById(i),H=36e5,S=(t,a,p)=>{const e=document.createElementNS('http://www.w3.org/2000/svg',t);for(const k in a)e.setAttribute(k,a[k]);p.append(e);return e};
 const get=(k,d)=>{try{return JSON.parse(localStorage.getItem(k))??d}catch{return d}},put=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch{}};
-const L={phLow:7,phHigh:8.5},people=PEOPLE.map(p=>p.id),cols=['readings','additions','harvests'];
-let ar=/^ar/.test(navigator.language),state='load',sending=false,hid=null,pin=get('pin',''),locked=!!ENDPOINT&&!pin;
+const L={phLow:7,phHigh:8.5},cols=['readings','additions','harvests'];
+let ar=/^ar/.test(navigator.language),state='load',sending=false,hid=null,token=get('token',''),me=get('user',null),locked=!token||!me;
 try{const l=localStorage.getItem('lang');if(l)ar=l==='ar'}catch{}
 const shots={photo3:null,photo:null,photo2:null},saved={readings:{},additions:{},harvests:{}},pend={},open=new Set(),seen={},gone=new Set();
 // Entries wait in box, kept on this phone, until the shared log confirms them
@@ -127,10 +126,10 @@ const running=()=>all('harvests').find(x=>!x.end);
 
 // Every call goes to the Google script in the manager's account
 async function api(q){
- if(!ENDPOINT||!pin)throw {code:'off'};
+ if(!ENDPOINT||!token&&q.action!=='login')throw {code:'off'};
  const c=new AbortController,w=setTimeout(()=>c.abort(),6e4);
- try{const r=await (await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({...q,pin}),signal:c.signal})).json();
-  if(r.ok)return r;if(r.error==='pin'){pin='';put('pin','');locked=true;$('ge').textContent=t('The PIN is not correct.','الرقم السري غير صحيح.');show()}throw {code:r.error}}finally{clearTimeout(w)}
+ try{const r=await (await fetch(ENDPOINT,{method:'POST',body:JSON.stringify({...q,token}),signal:c.signal})).json();
+  if(r.ok)return r;if(r.error==='auth'){token='';put('token','');locked=true;$('ge').textContent=t('Please sign in again.','سجّل الدخول مرة أخرى.');show()}throw {code:r.error}}finally{clearTimeout(w)}
 }
 // Photos wait in the phone's own database, so closing the page does not lose them
 const idb=new Promise((ok,no)=>{const q=indexedDB.open('raceway',1);q.onupgradeneeded=()=>q.result.createObjectStore('photos');q.onsuccess=()=>ok(q.result);q.onerror=no});idb.catch(()=>{});
@@ -139,20 +138,29 @@ const keep=(k,b)=>{pend[k]={blob:b};shelf('put',b,k).catch(()=>{})},drop=k=>{del
 const b64=b=>new Promise((ok,no)=>{const r=new FileReader;r.onload=()=>ok(r.result.split(',')[1]);r.onerror=no;r.readAsDataURL(b)});
 let again=false;
 async function send(){
- if(sending){again=true;return}if(!ENDPOINT||!pin)return;sending=true;again=false;let k;
+ if(sending){again=true;return}if(!ENDPOINT||!token)return;sending=true;again=false;let k;
  try{
-  while(k=Object.keys(box)[0]){const d=box[k],[c,i]=k.split('/');const r=await api({action:'save',col:c,id:i,data:d});saved[c][i]=r.data;if(box[k]===d)delete box[k];put('outbox',box);state='ok'}
+  while(k=Object.keys(box)[0]){const d=box[k],[c,i]=k.split('/');let r;try{r=await api({action:'save',col:c,id:i,data:d})}catch(e){if(e?.code!=='notyours')throw e;if(box[k]===d)delete box[k];put('outbox',box);continue}saved[c][i]=r.data;if(box[k]===d)delete box[k];put('outbox',box);state='ok'}
   for(k of Object.keys(pend)){const [i,f]=k.split(':'),p=pend[k];if(!p)continue;try{const r=await api({action:'photo',col:'readings',id:i,field:f,b64:await b64(p.blob)});saved.readings[i]=r.data;if(pend[k]===p)drop(k)}catch(e){if(e?.code==='missing')drop(k);else throw e}show()}
  }catch{}
  sending=false;show();if(again)send();
 }
 const store=(c,id,d)=>{box[c+'/'+id]=d;put('outbox',box);show();send()};
 async function load(){
- if(!ENDPOINT){state='off';return show()}if(!pin)return show();
- try{const r=await api({action:'list'});for(const c of cols)saved[c]=r[c]||{};put('cache',saved);state='ok'}catch(e){if(e?.code!=='pin'&&state!=='ok')state='off'}show();
+ if(!ENDPOINT){state='off';return show()}if(!token)return show();
+ try{const r=await api({action:'list'});for(const c of cols)saved[c]=r[c]||{};put('cache',saved);me=r.me;put('user',me);state='ok'}catch(e){if(e?.code!=='auth'&&state!=='ok')state='off'}show();
 }
-$('gf').onsubmit=e=>{e.preventDefault();pin=String($('pin').value).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));if(!pin)return;$('ge').textContent=t('Checking…','جارٍ التحقق…');
- api({action:'list'}).then(r=>{for(const c of cols)saved[c]=r[c]||{};put('cache',saved);put('pin',pin);state='ok';locked=false;$('pin').value='';$('ge').textContent='';show();send()}).catch(e=>{if(e?.code!=='pin'){pin='';$('ge').textContent=t('No connection. Try again.','لا يوجد اتصال. حاول مرة أخرى.')}})};
+const west=v=>String(v).trim().replace(/[٠-٩]/g,d=>'٠١٢٣٤٥٦٧٨٩'.indexOf(d));
+$('peek').onclick=()=>{const on=$('upw').type==='password';$('upw').type=on?'text':'password';$('peek').setAttribute('aria-pressed',on)};
+$('gf').onsubmit=async e=>{e.preventDefault();const id=west($('uid').value),pw=west($('upw').value),wait=Object.keys(box).length+Object.keys(pend).length;
+ if(!id||!pw){$('ge').textContent=t('Enter your ID and password.','اكتب رقم المستخدم وكلمة المرور.');return}
+ // Entries still on this phone must be sent by the person who made them
+ if(wait&&me&&id.toLowerCase()!==me.id.toLowerCase()){$('ge').textContent=t(`${me.name} still has entries on this phone. ${me.name} must sign in first.`,`ما زالت بيانات ${me.name} على هذا الهاتف. يجب أن يسجّل ${me.name} الدخول أولًا.`);return}
+ $('gob').disabled=true;$('ge').textContent=t('Checking…','جارٍ التحقق…');
+ try{const r=await api({action:'login',id,password:pw});token=r.token;me=r.me;put('token',token);put('user',me);locked=false;state='load';$('gf').reset();$('upw').type='password';$('ge').textContent='';show();reason();await load();send()}
+ catch(e){$('ge').textContent=e?.code==='login'?t('The ID or password is not correct.','رقم المستخدم أو كلمة المرور غير صحيحة.'):e?.code==='wait'?t('Too many tries. Wait 10 minutes, then try again.','محاولات كثيرة. انتظر 10 دقائق ثم حاول مرة أخرى.'):t('No connection. Try again.','لا يوجد اتصال. حاول مرة أخرى.')}
+ $('gob').disabled=false};
+
 const shrink=f=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onerror=no;i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};i.src=u});
 
 const urgent=r=>r.paddle==='off'||r.ph<6||r.ph>9.5||r.temp>35;
@@ -247,7 +255,8 @@ function row(x){
  for(const [f,n] of pics){const k=x.id+':'+f;if(pend[k]){li.append(n+t(': photo waiting to send',': الصورة تنتظر الإرسال'));continue}if(!x[f])continue;
   if(seen[k]){const i=new Image;i.src=seen[k];i.alt=n;i.onclick=()=>{$('bigP').src=i.src;$('view').showModal()};li.append(i)}
   else li.append(btn(t('Show: ','عرض: ')+n,async b=>{b.disabled=true;try{const r=await api({action:'getphoto',col:'readings',id:x.id,field:f});seen[k]='data:image/jpeg;base64,'+r.b64;show()}catch{b.disabled=false;b.textContent=t('Could not open. Try again','تعذر الفتح. حاول مرة أخرى')}}))}
- if(x.col==='harvests'&&x.end)li.append(btn(t('Edit','تعديل'),()=>{if($('entry').hidden){$('ask').scrollIntoView();return}form(x);$('h').scrollIntoView()}));
+ const mine=me&&(me.manager||x.who===me.name);if(!mine)return li;
+ if(x.col==='harvests'&&x.end)li.append(btn(t('Edit','تعديل'),()=>{form(x);$('h').scrollIntoView()}));
  let armed=0;li.append(btn(t('Delete','حذف'),async b=>{if(!armed){armed=1;b.textContent=t('Tap again to delete','اضغط مرة أخرى للحذف');setTimeout(()=>{armed=0;b.textContent=t('Delete','حذف')},4000);return}
   const k=x.col+'/'+x.id;b.disabled=true;try{if(saved[x.col][x.id])await api({action:'delete',col:x.col,id:x.id});gone.add(k);delete box[k];['photo','photo2','photo3'].forEach(f=>drop(x.id+':'+f));put('outbox',box);show()}catch{b.disabled=false;b.textContent=t('Could not delete','تعذر الحذف')}}));
  return li;
@@ -266,11 +275,11 @@ function tick(){
 }
 function show(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
- statics.forEach(([e,en,a])=>e.textContent=ar?a:en);$('lang').textContent=ar?'English':'العربية';$('gate').hidden=!locked;$('ask').hidden=locked||!$('entry').hidden;$('entry').classList.toggle('shut',locked);
- $('names').replaceChildren(...PEOPLE.map(p=>{const b=btn(ar?p.ar:p.en,()=>pick(p.id));b.className='go';return b}),btn(t('Someone else','شخص آخر'),()=>pick('')));
- const g=ofDay(today()),[r,a,h]=g,last=all('readings')[0],run=running(),done=h.filter(x=>x.end).length;
+ statics.forEach(([e,en,a])=>e.textContent=ar?a:en);$('lang').textContent=ar?'English':'العربية';$('gate').hidden=!locked;$('entry').hidden=locked;$('days').closest('section').hidden=locked;$('jobs').hidden=locked;$('who').value=me?me.name:'';$('asName').textContent=me?me.name:'';
+
+ const g=ofDay(today()),[r,a,h]=g,last=locked?null:all('readings')[0],run=running(),done=h.filter(x=>x.end).length;
  $('big').textContent=last?'pH '+last.ph:'pH –';$('big2').textContent=last&&has(last.temp)?last.temp+' °C':'';pondOn=last?.paddle!=='off';
- $('when').textContent=state==='load'?t('Loading the log…','جارٍ تحميل السجل…'):state==='off'?t('No connection to the log. Entries are kept on this phone.','لا يوجد اتصال بالسجل. تُحفظ البيانات على هذا الهاتف.'):last?t('Last reading ','آخر قراءة ')+fmt(last.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('No reading yet.','لا توجد قراءة بعد.');
+ $('when').textContent=state==='load'&&!locked?t('Loading the log…','جارٍ تحميل السجل…'):state==='off'?t('No connection to the log. Entries are kept on this phone.','لا يوجد اتصال بالسجل. تُحفظ البيانات على هذا الهاتف.'):locked?t('Sign in to open the log.','سجّل الدخول لفتح السجل.'):last?t('Last reading ','آخر قراءة ')+fmt(last.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('No reading yet.','لا توجد قراءة بعد.');
  $('n1').textContent=r.length;$('n2').textContent=a.length;$('n3').textContent=done;
  const next=run?3:!r.length?1:!a.length?2:done<3?3:0;[1,2,3].forEach(i=>$('j'+i).className=i===next?'now':'');
  const w=Object.keys(box).length+Object.keys(pend).length;$('sync').textContent=w?t(`${w} kept on this phone, not sent yet.`,`${w} محفوظة على الهاتف ولم تُرسل بعد.`):state==='ok'?t('Everything is sent.','تم إرسال كل شيء.'):'';$('retry').hidden=!w;
@@ -286,15 +295,12 @@ function show(){
 function due(){const a=all('additions').find(x=>x.why==='ph'&&day(x.at)===today()),w=a&&!all('readings').some(x=>x.at>a.at+50*6e4),n=w&&Date.now()>=a.at+H;$('due').hidden=!w;$('due').style.color=n?'var(--warn)':'';
  const m=!w?'':n?t('Measure pH again now, to check the adjustment.','أعد قياس pH الآن للتأكد من الضبط.'):t('pH was adjusted. Measure it again at ','تم ضبط pH. أعد القياس الساعة ')+hour(a.at+H)+'.';if($('due').textContent!==m)$('due').textContent=m;if(n&&!running()){$('j2').className=$('j3').className='';$('j1').className='now'}}
 setInterval(due,2e4);
-const person=()=>{const w=$('who').value,m=people.includes(w);$('ask').hidden=true;$('entry').hidden=false;$('whoL').hidden=m;$('as').hidden=!m;{const p=PEOPLE.find(p=>p.id===w);$('asName').textContent=p?ar?p.ar:p.en:w}put('me',{who:w,day:today()});show();reason()};
-const pick=n=>{$('who').value=n;$('who').dispatchEvent(new Event('input',{bubbles:true}));person();if(!n)$('who').focus()};
-
-$('change').onclick=()=>{$('ask').hidden=false;$('entry').hidden=true;put('me',null);show()};
-$('who').addEventListener('input',()=>{if($('entry').hidden)person();else put('me',{who:$('who').value,day:today()})});
-$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('lang',ar?'ar':'en')}catch{}show();say(camMsg);if(!$('entry').hidden)person()};
+$('change').onclick=()=>{const w=Object.keys(box).length+Object.keys(pend).length;if(w){$('sync').textContent=t('Send the entries on this phone before you sign out.','أرسل البيانات المحفوظة على الهاتف قبل تسجيل الخروج.');return}
+ token='';me=null;locked=true;for(const c of cols)saved[c]={};for(const k in seen)delete seen[k];['token','user','cache','draft'].forEach(k=>put(k,null));$('mf').reset();show();$('uid').focus()};
+$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('lang',ar?'ar':'en')}catch{}show();say(camMsg);reason()};
 $('retry').onclick=send;addEventListener('online',send);setInterval(()=>{if(Object.keys(box).length+Object.keys(pend).length)send()},6e4);setInterval(load,3e5);addEventListener('visibilitychange',()=>{if(!document.hidden)load()});setInterval(tick,1000);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('copy').textContent=t('Copied','تم النسخ')}catch{$('copy').textContent=t('Could not copy','تعذر النسخ')}};
-const named=()=>{const w=$('who').value.trim();if(!w){$('who').focus();$('who').scrollIntoView({block:'center'})}return w},noName=()=>t('Type your name at the top first.','اكتب اسمك بالأعلى أولًا.');
+const named=()=>me?me.name:'',noName=()=>t('Sign in first.','سجّل الدخول أولًا.');
 const check=(e,i,v,lo,hi,need)=>{if(v===null&&!need)return true;if(v!==null&&v>=lo&&v<=hi)return true;$(e).textContent=t(`Enter a number from ${lo} to ${hi} here.`,`أدخل رقمًا من ${lo} إلى ${hi} هنا.`);const d=$(i).closest('details');if(d)d.open=true;$(i).focus();return false};
 
 for(const [f,v] of [['photo3','prev3'],['photo','prev'],['photo2','prev2']])$(f).onchange=async()=>{const x=$(f).files[0];shots[f]=null;$(v).hidden=true;$('me').textContent='';if(!x)return;try{const b=await shrink(x);if($(f).files[0]!==x)return;shots[f]=b;$(v).src=URL.createObjectURL(b);$(v).hidden=false}catch{$(f).value='';$('me').textContent=t('This photo could not be opened. Take it again.','تعذر فتح الصورة. صوّرها مرة أخرى.')}};
@@ -345,7 +351,7 @@ $('hf').onsubmit=e=>{e.preventDefault();$('hx').textContent='';const who=named()
  if(!check('hx','kg',kg,0,500))return;
  const id=old?old.id:newId(a);$('hf').hidden=true;$('hok').textContent=t('Harvest saved.','تم حفظ الحصاد.');store('harvests',id,{at:a,end:b,mins:old?.mins||null,kg,who:old?.who||who})};
 
-const me=get('me',null);if(me&&me.who&&me.day===today()){$('who').value=me.who;person()}else show();
+show();reason();
 const ro=new ResizeObserver(draw);ro.observe($('days'));
 (async()=>{
  const c=get('cache',null);if(c)for(const k of cols)saved[k]=c[k]||{};
