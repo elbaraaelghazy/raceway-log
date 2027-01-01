@@ -29,22 +29,26 @@ button,.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1px soli
 #top{background:radial-gradient(120% 90% at 50% 45%,#0d5a38,#06261a 60%,#03150f);color:#f2faee}#top .row{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
 #top button{border-color:#b9d8b5;min-height:44px}#pond{position:relative;width:100%;max-width:760px;margin:10px auto 4px;aspect-ratio:720/340;direction:ltr;container-type:inline-size}#race{position:absolute;inset:0;width:100%;height:100%}#hud{position:absolute;left:36%;top:47.5%;transform:translate(-50%,-50%);text-align:center;line-height:1.1;color:#eafff0;white-space:nowrap}#hud b{display:block;font-size:7.6cqw;font-weight:700}#hud span{font-size:4.2cqw;color:#8dffc0}#when{text-align:center;margin:0 0 14px}
 .acts{display:flex;gap:10px;flex-wrap:wrap}
-#jobs{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,300px),1fr));gap:10px;max-width:760px;margin:auto}
-#jobs a{display:flex;align-items:center;gap:14px;min-height:78px;background:#f2faee;color:#10251a;border-radius:14px;padding:10px 16px;text-decoration:none;line-height:1.35}#jobs a.now{background:#ffd34d}
-#jobs svg{flex:none;width:36px;height:36px;fill:none;stroke:#0f5c35;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#jobs a.now svg{stroke:#10251a}#jobs span{flex:1}#jobs strong{display:block;font-size:20px}#jobs small{display:block;font-size:14px}#jobs b{flex:none;font-size:28px;min-width:1.2em;text-align:center}
+#jobs{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;max-width:760px;margin:auto}
+#jobs a{position:relative;display:flex;flex-direction:column;gap:6px;min-height:112px;background:#f2faee;color:#10251a;border-radius:14px;padding:12px 14px;text-decoration:none;line-height:1.35}#jobs a.now{background:#ffd34d}
+#jobs svg{flex:none;width:36px;height:36px;fill:none;stroke:#0f5c35;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}#jobs a.now svg{stroke:#10251a}#jobs strong{display:block;font-size:20px}#jobs small{display:block;font-size:14px}#jobs b{position:absolute;top:8px;inset-inline-end:16px;font-size:28px}
 #air{text-align:center;font-size:20px;font-weight:700;margin:10px 0 0}#air a{display:block;font-size:12px;font-weight:400;color:#c4e3c8}#flash{max-width:760px;margin:0 auto 14px;padding:12px 16px;border-radius:12px;background:#dff7d6;color:#10251a;font-weight:700;text-align:center}#flash.bad{background:#ffd9cc;color:#8a1f05;font-size:20px}
 #top h1{font-size:clamp(24px,6vw,46px)}#top .row{flex-wrap:nowrap}#lang{flex:none}#home{background:#f2faee;color:#10251a;font-weight:700;font-size:18px}
+/* Readings then additions: each fills the screen and the scroll stops on it */
+body[data-tab=m],body[data-tab=a]{height:100dvh;overflow:hidden;display:flex;flex-direction:column}[data-tab=m] #entry,[data-tab=a] #entry{flex:1;min-height:0;display:flex;flex-direction:column}
+#flow{flex:1;min-height:0;overflow-y:auto;scroll-snap-type:y mandatory;position:relative}#flow>section{height:100%;overflow-y:auto;scroll-snap-align:start;scroll-snap-stop:always;padding-block:14px}
+#step{font-weight:700;display:none}[data-tab=m] #step,[data-tab=a] #step{display:block}.note{margin:0 0 10px;padding:10px 14px;border-radius:10px;background:#dff7d6;color:#10251a;font-weight:700}.note.bad{background:#ffd9cc;color:#8a1f05}
 /* One screen at a time: home, readings, additions, harvest or days */
-[data-tab] .scr{display:none}[data-tab=m] #m,[data-tab=a] #a,[data-tab=h] #h,[data-tab=days] #dlog,[data-tab=home] .hm{display:block}[data-tab]:not([data-tab=home]) .ho{display:none!important}[data-tab=home] #home{display:none}[data-tab]:not([data-tab=home]) #top{padding-block:12px}
+[data-tab] .scr{display:none}[data-tab=m] #flow,[data-tab=a] #flow,[data-tab=h] #h,[data-tab=days] #dlog,[data-tab=days] #rep,[data-tab=home] .hm{display:block}[data-tab]:not([data-tab=home]) .ho{display:none!important}[data-tab=home] #home{display:none}[data-tab]:not([data-tab=home]) #top{padding-block:12px}
 </style>
 <header id="top" class="band"><div class="in">
-<div class="row"><button id="home" type="button" data-ar="→ الرئيسية">← Home</button><h1 class="ho" data-ar="سجل الحوض اليومي">Raceway daily log</h1><button id="lang" type="button">العربية</button></div>
+<div class="row"><button id="home" type="button" data-ar="→ الرئيسية">← Home</button><h1 class="ho" data-ar="سجل الحوض اليومي">Raceway daily log</h1><span id="step"></span><button id="lang" type="button">العربية</button></div>
 <p id="air" class="ho" hidden><span id="airT"></span><a href="https://www.met.no/en" target="_blank" rel="noopener" data-ar="توقعات الطقس من MET Norway">Forecast by MET Norway</a></p>
 <div id="pond" class="ho"><canvas id="race" role="img" aria-label="Raceway pond: water flows clockwise past the paddlewheel"></canvas><div id="hud"><b id="big">pH –</b><span id="big2"></span></div></div>
 <p id="when" class="ho" role="status">Loading…</p>
 <p id="flash" class="ho" role="status" hidden></p>
-<nav id="jobs" class="ho"><a href="#m" id="j1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V5a2.5 2.5 0 0 0-5 0v9.5a4.5 4.5 0 1 0 5 0zM9.5 9v9M16 6h4M16 10h4M16 14h4"/></svg><span><strong data-ar="سجّل قراءة">Record a reading</strong><small id="s1"></small></span><b id="n1">0</b></a>
-<a href="#a" id="j2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12zM12 12v6M9 15h6"/></svg><span><strong data-ar="سجّل إضافة">Record an addition</strong><small id="s2"></small></span><b id="n2">0</b></a>
+<nav id="jobs" class="ho"><a href="#m" id="j1"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 14.5V5a2.5 2.5 0 0 0-5 0v9.5a4.5 4.5 0 1 0 5 0zM9.5 9v9M16 6h4M16 10h4M16 14h4"/></svg><span><strong data-ar="1. القراءات">1. Readings</strong><small id="s1"></small></span><b id="n1">0</b></a>
+<a href="#a" id="j2"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 3s7 7.5 7 12a7 7 0 0 1-14 0c0-4.5 7-12 7-12zM12 12v6M9 15h6"/></svg><span><strong data-ar="2. الإضافات">2. Additions</strong><small id="s2"></small></span><b id="n2">0</b></a>
 <a href="#h" id="j3"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="13" r="8"/><path d="M12 9v4l3 2M9 2h6"/></svg><span><strong data-ar="الحصاد">Harvest</strong><small id="s3"></small></span><b id="n3">0</b></a>
 <a href="#days" id="j4"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 5h16v16H4zM4 10h16M8 2v5M16 2v5"/></svg><span><strong data-ar="الأيام السابقة">Past days</strong><small id="s4"></small></span></a>
 </nav>
@@ -55,50 +59,52 @@ button,.btn{min-height:48px;padding:10px 20px;border-radius:10px;border:1px soli
 <section id="gate" class="band" hidden><div class="in"><h2 data-ar="تسجيل الدخول">Sign in</h2><form id="gf" class="f" novalidate><label><span data-ar="رقم المستخدم (ID)">User ID</span><input id="uid" name="username" type="text" autocomplete="username" autocapitalize="none" spellcheck="false" maxlength="40"></label><label><span data-ar="كلمة المرور">Password</span><input id="upw" name="password" type="password" autocomplete="current-password" maxlength="100"></label><div><button id="peek" type="button" aria-pressed="false" data-ar="أظهر كلمة المرور">Show password</button><p id="ge" class="err" role="alert"></p><button class="go" id="gob" data-ar="دخول">Sign in</button></div><p data-ar="إذا نسيت كلمة المرور فاتصل بالمسؤول.">Forgot your password? Call the manager.</p></form></div></section>
 
 <div id="entry" hidden>
-<div id="bar" class="band scr hm"><div class="in"><span id="as"><span data-ar="الاسم:">Name:</span> <b id="asName"></b></span><input id="who" type="hidden"><button id="change" type="button" data-ar="تسجيل الخروج">Sign out</button><span id="sync" role="status"></span><button id="retry" type="button" hidden data-ar="أرسل الآن">Send now</button></div></div>
+<div id="bar" class="band scr hm"><div class="in"><span id="as"><span data-ar="الاسم:">Name:</span> <b id="asName"></b></span><input id="who" type="hidden"><button id="change" type="button" data-ar="تسجيل الخروج">Sign out</button><span id="sync" role="status"></span><a id="wa" class="btn go" target="_blank" rel="noopener" href="https://wa.me/" data-ar="أرسل تقرير اليوم على واتساب">Send today's report on WhatsApp</a><button id="retry" type="button" hidden data-ar="أرسل الآن">Send now</button></div></div>
 <style>
 .f{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:16px 20px}
 .f label{display:block;font-weight:500}.f small{display:block;font-weight:400;font-size:14px;line-height:1.4}
 .f input,.f select,.f textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 .wide{grid-column:1/-1}#ph,#temp,#amt,#kg{font-size:22px;font-weight:700}.err{color:var(--warn);font-weight:700;margin:0 0 8px}.err:empty{display:none}
 summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.shot{display:flex;flex-direction:column;gap:8px;padding:14px;border:1.5px solid var(--line);border-radius:12px}.shot button{justify-content:center}.shot .go{min-height:56px;font-size:18px;margin-top:auto}.shot .prev{margin:0;align-self:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;justify-content:center;min-height:54px;padding:8px 14px;border-width:1.5px;background:var(--bg);font-size:17px}.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:transparent;font-weight:700}.lab{font-weight:500}.save{width:100%;max-width:460px;justify-content:center;min-height:62px;font-size:20px}#airN{margin:0;font-weight:500}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#ph,#temp,#amt{font-size:30px;min-height:68px;text-align:center}.shot .pk{border:0;min-height:44px;padding:4px;font-size:14px;text-decoration:underline}@media(max-width:620px){.shots{grid-template-columns:minmax(0,1fr)}.shot{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2px 12px;align-items:center;padding:12px}.shot>*{grid-column:1}.shot .go{grid-column:2;grid-row:1/3;margin:0}.shot .pk{grid-column:2;grid-row:3}.shot .prev{grid-column:1/-1;max-height:160px}}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;justify-content:center;min-height:54px;padding:8px 14px;border-width:1.5px;background:var(--bg);font-size:17px}.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:transparent;font-weight:700}.lab{font-weight:500}#m h2,#a h2{margin-bottom:8px}#m .f,#a .f{gap:12px 16px}#unit+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}#unit+.chips button{min-height:44px;font-size:14px;padding:4px}#amt{min-height:94px}#a .save{font-size:17px;padding:8px}#a .chips button{min-height:48px}#item+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#item+.chips button{font-size:15px;line-height:1.25;padding:6px;min-height:52px}.save{width:100%;max-width:460px;justify-content:center;min-height:62px;font-size:20px}#airN{margin:0;font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#ph,#temp,#amt{font-size:30px;min-height:68px;text-align:center}.shot .pk{border:0;min-height:44px;padding:4px;font-size:14px;text-decoration:underline}.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shot{padding:8px;gap:4px;text-align:center}.shot small{font-size:13px}.shot .go{min-height:52px;padding:6px}.shot .prev{max-height:72px}
 .prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}.ok{font-weight:700;margin:12px 0 0}.ok:empty{display:none}
 </style>
-<section id="m" class="band scr"><div class="in"><h2 data-ar="قراءات اليوم">Readings today</h2><p id="due" style="font-weight:700;font-size:18px" hidden></p>
+<div id="flow" class="scr">
+<section id="m" class="band"><div class="in"><h2 data-ar="قراءات اليوم">Readings today</h2><p id="due" style="font-weight:700;font-size:18px" hidden></p>
 <form id="mf" class="f" novalidate>
 <div class="wide pair"><label><span>pH</span><input id="ph" type="text" inputmode="decimal" autocomplete="off"></label>
 <label><span data-ar="حرارة الماء (°م)">Water temperature (°C)</span><input id="temp" type="text" inputmode="decimal" autocomplete="off"></label></div>
 <p id="airN" class="wide" hidden></p>
 <div class="wide shots">
-<div class="shot"><b data-ar="زجاجة العينة">Sample bottle</b><small data-ar="زجاجة شفافة أمام خلفية بيضاء">Clear bottle, white background</small><img id="prev3" class="prev" alt="Sample bottle" hidden><input id="photo3" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo3" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo3" data-ar="من الصور">From photos</button></div>
-<div class="shot"><b data-ar="شريط فحص الماء">Water test strip</b><small data-ar="كل المربعات الملونة بجانب جدول ألوان العلبة">All the colored squares, beside the chart on the box</small><img id="prev" class="prev" alt="Water test strip" hidden><input id="photo" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo" data-ar="من الصور">From photos</button></div>
-<div class="shot"><b data-ar="البدّال">Paddlewheel</b><small data-ar="أظهر العجلة كاملة">Show the whole wheel</small><img id="prev2" class="prev" alt="Paddlewheel" hidden><input id="photo2" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo2" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo2" data-ar="من الصور">From photos</button></div>
+<div class="shot"><b data-ar="زجاجة العينة">Sample bottle</b><small data-ar="خلفية بيضاء">White background</small><img id="prev3" class="prev" alt="Sample bottle" hidden><input id="photo3" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo3" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo3" data-ar="من الصور">From photos</button></div>
+<div class="shot"><b data-ar="شريط الفحص">Test strip</b><small data-ar="مع جدول الألوان">With the color chart</small><img id="prev" class="prev" alt="Water test strip" hidden><input id="photo" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo" data-ar="من الصور">From photos</button></div>
+<div class="shot"><b data-ar="البدّال">Paddlewheel</b><small data-ar="العجلة كاملة">The whole wheel</small><img id="prev2" class="prev" alt="Paddlewheel" hidden><input id="photo2" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo2" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo2" data-ar="من الصور">From photos</button></div>
 </div>
 <p id="camN" class="wide" role="status" style="margin:0;font-weight:700" hidden></p>
 <div class="wide"><span class="lab" data-ar="البدّال">Paddlewheel</span><select id="paddle" hidden><option value="on" data-ar="يعمل">Running</option><option value="off" data-ar="متوقف">Stopped</option></select></div>
 <details class="wide"><summary data-ar="العمق والملاحظات (اختياري)">Depth and notes (optional)</summary><div class="f">
 <label><span data-ar="عمق الماء (سم)">Water depth (cm)</span><input id="depth" type="text" inputmode="decimal" autocomplete="off"></label>
 <label class="wide"><span data-ar="ملاحظات">Notes</span><textarea id="notes" rows="2" maxlength="600"></textarea></label></div></details>
-<div class="wide"><p id="me" class="err" role="alert"></p><button class="go save" data-ar="احفظ القراءات">Save readings</button><p id="mok" class="ok" role="status"></p></div>
+<div class="wide"><p id="me" class="err" role="alert"></p><button class="go save" data-ar="احفظ وانتقل إلى الإضافات">Save and go to additions</button><p id="mok" class="ok" role="status"></p></div>
 </form></div></section>
 
-<section id="a" class="band scr" style="background:var(--soft)"><div class="in"><h2 data-ar="الإضافات">Additions</h2><p data-ar="سجّل كل مادة وحدها بعد إضافتها.">Record each item separately, after you add it.</p>
+<section id="a" class="band" style="background:var(--soft)"><div class="in"><h2 data-ar="الإضافات">Additions</h2><p id="aw" class="note" role="status" hidden></p>
 <form id="af" class="f" novalidate>
 <div class="wide"><span class="lab" data-ar="سبب الإضافة">Reason</span><select id="why" hidden><option value="ph" data-ar="ضبط pH">Adjust pH</option><option value="feed" data-ar="تغذية الطحالب">Feed the algae</option><option value="other" data-ar="سبب آخر">Other</option></select></div>
 <label id="befL"><span data-ar="قراءة pH قبل الإضافة">pH before adding</span><input id="bef" type="text" inputmode="decimal" autocomplete="off"></label>
 <div class="wide"><span class="lab" data-ar="المادة">Item</span><select id="item" hidden><option value="" data-ar="اختر">Choose</option><option value="urea" data-ar="يوريا">Urea</option><option value="npk" data-ar="سماد NPK">NPK fertilizer</option><option value="ammonium" data-ar="سماد أمونيوم">Ammonium fertilizer</option><option value="nitrate" data-ar="سماد نترات">Nitrate fertilizer</option><option value="phosphate" data-ar="سماد فوسفات">Phosphate fertilizer</option><option value="mgso4" data-ar="كبريتات ماغنسيوم">Magnesium sulfate</option><option value="micro" data-ar="حديد أو عناصر صغرى">Iron or micronutrients</option><option value="soda" data-ar="صودا آش">Soda ash</option><option value="bicarb" data-ar="بيكربونات صوديوم">Sodium bicarbonate</option><option value="co2" data-ar="ثاني أكسيد الكربون">CO₂</option><option value="acid" data-ar="حمض">Acid</option><option value="water" data-ar="ماء">Water</option><option value="other" data-ar="مادة أخرى">Other</option></select></div>
 <label id="otherL" hidden><span data-ar="اسم المادة">Item name</span><input id="other" maxlength="80"></label>
-<label><span data-ar="الكمية">Amount</span><input id="amt" type="text" inputmode="decimal" autocomplete="off"></label>
-<div><span class="lab" data-ar="الوحدة">Unit</span><select id="unit" hidden><option value="g" data-ar="جرام">grams</option><option value="kg" data-ar="كيلوجرام">kilograms</option><option value="mL" data-ar="مليلتر">milliliters</option><option value="L" data-ar="لتر">liters</option></select></div>
-<div class="wide"><p id="ae" class="err" role="alert"></p><button class="go save" data-ar="احفظ الإضافة">Save addition</button><p id="aok" class="ok" role="status"></p></div>
+<div class="wide pair"><label><span data-ar="الكمية">Amount</span><input id="amt" type="text" inputmode="decimal" autocomplete="off"></label>
+<div><span class="lab" data-ar="الوحدة">Unit</span><select id="unit" hidden><option value="g" data-ar="جرام">grams</option><option value="kg" data-ar="كيلوجرام">kilograms</option><option value="mL" data-ar="مليلتر">milliliters</option><option value="L" data-ar="لتر">liters</option></select></div></div>
+<div class="wide"><p id="ae" class="err" role="alert"></p><p id="aok" class="ok" role="status" style="margin:0 0 8px"></p><div class="pair" style="gap:10px"><button class="go save" data-ar="احفظ الإضافة">Save addition</button><button id="fin" type="button" class="save"></button></div></div>
 </form></div></section>
+</div>
 
 <style>#clock{font-size:clamp(56px,16vw,104px);font-weight:700;line-height:1.1;direction:ltr;text-align:start;font-variant-numeric:tabular-nums;margin:0}[dir=rtl] #clock{text-align:end}#clock.over{color:var(--warn)}#track{height:16px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0 12px}#fill{height:100%;width:0;background:#e9b11c}#pips{display:flex;gap:8px;margin:0 0 16px;max-width:460px}#pips i{flex:1;height:26px;border-radius:6px;border:2px solid var(--act)}#pips i.d{background:var(--act)}#pips i.r{background:#e9b11c}#pips i.x{border-style:dashed}#hf{margin-top:18px}</style>
 <section id="h" class="band scr"><div class="in"><h2 id="hh">Harvest</h2><div id="pips" aria-hidden="true"></div>
-<div id="idle"><form class="f" onsubmit="return false" style="margin-bottom:16px"><div class="wide"><span class="lab" data-ar="مدة الحصاد">Harvest length</span><select id="plan" hidden><option value="60" data-ar="ساعة">1 hour</option><option value="75" data-ar="ساعة وربع">1 hour 15 min</option><option value="90" data-ar="ساعة ونصف">1 hour 30 min</option></select></div></form><div class="acts"><button id="start" type="button" class="go save" data-ar="ابدأ الحصاد">Start harvest</button><button id="past" type="button" data-ar="سجّل حصادًا انتهى">Record a finished harvest</button></div></div>
-<div id="run" hidden><p id="clock"></p><div id="track"><div id="fill"></div></div><p id="rt" role="status"></p><div class="acts"><button id="stop" type="button" class="go save" data-ar="أنهِ الحصاد">Finish harvest</button><button id="hush" type="button" hidden data-ar="أوقف الصوت">Stop sound</button><button id="test" type="button" data-ar="جرّب الصوت">Test sound</button></div><p id="snd" style="margin-top:12px"></p></div>
+<div id="idle"><p style="font-size:18px;font-weight:700" data-ar="لم يبدأ الحصاد بعد. يبدأ العد عندما تضغط الزر.">Not started yet. Counting begins when you tap the button.</p><button id="start" type="button" class="go save" style="min-height:96px;font-size:26px;margin-bottom:20px" data-ar="ابدأ الحصاد">Start harvest</button><form class="f" onsubmit="return false" style="margin-bottom:16px"><div class="wide"><span class="lab" data-ar="نبّهني بعد">Alert me after</span><select id="plan" hidden><option value="60" data-ar="ساعة">1 hour</option><option value="75" data-ar="ساعة وربع">1 hour 15 min</option><option value="90" data-ar="ساعة ونصف">1 hour 30 min</option></select></div></form><div class="acts"><button id="past" type="button" data-ar="سجّل حصادًا انتهى">Record a finished harvest</button></div></div>
+<div id="run" hidden><p id="clock"></p><div id="track"><div id="fill"></div></div><p id="rt" role="status"></p><div class="acts"><button id="stop" type="button" class="go save" data-ar="أنهِ الحصاد">Finish harvest</button><button id="hush" type="button" hidden data-ar="أوقف الصوت">Stop sound</button><button id="test" type="button" data-ar="جرّب الصوت">Test sound</button><button id="oops" type="button" data-ar="بدأ بالخطأ، احذفه">Started by mistake, delete it</button></div><p id="snd" style="margin-top:12px"></p></div>
 <form id="hf" class="f" novalidate hidden>
 <label><span data-ar="وقت البداية">Started</span><input id="hs" type="datetime-local"></label><label><span data-ar="وقت النهاية">Finished</span><input id="he" type="datetime-local"></label>
 <label><span data-ar="وزن العجينة الرطبة (كجم)">Wet paste weight (kg)</span><input id="kg" type="text" inputmode="decimal" autocomplete="off"><small data-ar="اتركه فارغًا إن لم تزنه بعد، وأضفه لاحقًا من سجل الأيام">Leave empty if not weighed yet and add it later under Days</small></label>
@@ -107,7 +113,7 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{disp
 <style>#cam{position:fixed;inset:0;z-index:9;background:#06150c;color:#fff;border:0;padding:0;width:100%;height:100%;max-width:none;max-height:none}#cam[open]{display:flex;flex-direction:column}#cam video{flex:1;min-height:0;width:100%;object-fit:contain}#cam .acts{padding:16px;justify-content:center}#cam .acts button{min-height:60px;font-size:18px;border-color:#fff}#snap{background:#ffd34d;color:#10251a}</style>
 <dialog id="view" onclick="this.close()" style="border:0;padding:0;max-width:96vw;background:#06150c"><img id="bigP" alt="" style="display:block;max-width:100%;max-height:92vh"></dialog>
 <dialog id="cam" aria-label="Camera"><video id="live" autoplay playsinline muted></video><div class="acts"><button id="snap" type="button" class="go" data-ar="التقط الصورة">Take photo</button><button id="camX" type="button" data-ar="إلغاء">Cancel</button></div></dialog>
-<section class="band scr hm" style="background:light-dark(#ffe08a,#4b3a05)"><div class="in"><h2 data-ar="تقرير اليوم">Today's report</h2><p id="sum"></p><div class="acts"><a id="wa" class="btn go" target="_blank" rel="noopener" href="https://wa.me/" data-ar="أرسل على واتساب">Send on WhatsApp</a><button id="copy" type="button" data-ar="انسخ التقرير">Copy report</button></div></div></section>
+<section id="rep" class="band scr" style="background:light-dark(#ffe08a,#4b3a05)"><div class="in"><h2 data-ar="تقرير اليوم">Today's report</h2><p id="sum"></p><div class="acts"><button id="copy" type="button" data-ar="انسخ التقرير">Copy report</button></div></div></section>
 </div>
 
 <style>
@@ -285,21 +291,26 @@ function row(x){
   else li.append(btn(t('Show: ','عرض: ')+n,async b=>{b.disabled=true;try{const r=await api({action:'getphoto',col:'readings',id:x.id,field:f});seen[k]='data:image/jpeg;base64,'+r.b64;show()}catch{b.disabled=false;b.textContent=t('Could not open. Try again','تعذر الفتح. حاول مرة أخرى')}}))}
  const mine=me&&(me.manager||x.who===me.name);if(!mine)return li;
  if(x.col==='harvests'&&x.end)li.append(btn(t('Edit','تعديل'),()=>{location.hash='h';setTimeout(()=>form(x),60)}));
- let armed=0;li.append(btn(t('Delete','حذف'),async b=>{if(!armed){armed=1;b.textContent=t('Tap again to delete','اضغط مرة أخرى للحذف');setTimeout(()=>{armed=0;b.textContent=t('Delete','حذف')},4000);return}
-  const k=x.col+'/'+x.id;b.disabled=true;try{if(saved[x.col][x.id])await api({action:'delete',col:x.col,id:x.id});gone.add(k);delete box[k];['photo','photo2','photo3'].forEach(f=>drop(x.id+':'+f));put('outbox',box);show()}catch{b.disabled=false;b.textContent=t('Could not delete','تعذر الحذف')}}));
+ li.append(btn(t('Delete','حذف'),eraser(x,()=>t('Delete','حذف'))));
  return li;
 }
+// Two taps delete an entry; the Google Sheet keeps a copy under Deleted
+function eraser(x,name){let armed=0;return async b=>{if(!armed){armed=1;b.textContent=t('Tap again to delete','اضغط مرة أخرى للحذف');setTimeout(()=>{armed=0;b.textContent=name()},4000);return}
+  const k=x.col+'/'+x.id;b.disabled=true;try{if(saved[x.col][x.id])await api({action:'delete',col:x.col,id:x.id});gone.add(k);delete box[k];['photo','photo2','photo3'].forEach(f=>drop(x.id+':'+f));put('outbox',box);show()}catch{b.disabled=false;b.textContent=t('Could not delete','تعذر الحذف')}}
+}
+let oopsId='',oopsDo;
+$('oops').onclick=async()=>{const r=running();if(!r)return;if(oopsId!==r.id){oopsId=r.id;oopsDo=eraser(r,()=>t('Started by mistake, delete it','بدأ بالخطأ، احذفه'))}await oopsDo($('oops'));if(!running())$('oops').disabled=false};
 // Alarm: phones allow sound only after a tap on this page
 let ac=null;
 const wake=()=>{try{ac=ac||new (window.AudioContext||window.webkitAudioContext)();if(ac.state!=='running')ac.resume().then(tick).catch(()=>{})}catch{}};
 const beep=()=>{try{navigator.vibrate?.(400)}catch{}if(ac?.state!=='running')return;[0,.22,.44].forEach(d=>{const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+d;o.type='square';o.frequency.value=1000;g.gain.setValueAtTime(.5,n);g.gain.setValueAtTime(0,n+.15);o.connect(g).connect(ac.destination);o.start(n);o.stop(n+.16)})};
 addEventListener('pointerdown',()=>{if(running())wake()});
 function tick(){
- const r=running();if(!r)return;const s=Math.max(0,Date.now()-r.at)/1000,p=(r.mins||60)*60,left=p-s,a=Math.floor(Math.abs(left)),z=n=>String(n).padStart(2,'0'),over=left<0;
- $('clock').textContent=(over?'+':'')+(a>=3600?Math.floor(a/3600)+':':'')+z(Math.floor(a/60)%60)+':'+z(a%60);$('clock').className=over?'over':'';$('fill').style.width=Math.min(100,s/p*100)+'%';
+ const r=running();if(!r)return;const s=Math.max(0,Date.now()-r.at)/1000,p=(r.mins||60)*60,left=p-s,z=n=>String(n).padStart(2,'0'),e=Math.floor(s),over=left<0,lost=s>3*3600;
+ $('clock').hidden=$('track').hidden=$('snd').hidden=lost;$('clock').textContent=Math.floor(e/3600)+':'+z(Math.floor(e/60)%60)+':'+z(e%60);$('clock').className=over?'over':'';$('fill').style.width=Math.min(100,s/p*100)+'%';
  const ring=over&&-left<300&&get('hushed',null)!==r.id;if(ring)beep();$('hush').hidden=!ring;$('test').hidden=over;
  const note=over?'':ac?.state==='running'?t('The alarm will sound here if this page stays open and the screen stays on. Also set a phone alarm for ','سيعمل التنبيه هنا إذا بقيت الصفحة مفتوحة والشاشة مضاءة. اضبط أيضًا منبه الهاتف على ')+hour(r.at+p*1000)+'.':t('Tap "Test sound" to turn the alarm on.','اضغط "جرّب الصوت" لتشغيل التنبيه.');if($('snd').textContent!==note)$('snd').textContent=note;
- const m=over?t('Time is up. Finish the harvest.','انتهى الوقت. أنهِ الحصاد.'):t(`Time left. Started ${hour(r.at)}, ends ${hour(r.at+p*1000)}.`,`الوقت المتبقي. بدأ ${hour(r.at)} وينتهي ${hour(r.at+p*1000)}.`);if($('rt').textContent!==m)$('rt').textContent=m;
+ const w=fmt(r.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}),m=lost?t(`A harvest started ${w} was never finished. Finish it and enter its end time, or delete it.`,`حصاد بدأ ${w} ولم يُسجَّل انتهاؤه. أنهِه واكتب وقت النهاية، أو احذفه.`):over?t('The alert time has passed. Finish the harvest when you are done.','مرّ وقت التنبيه. أنهِ الحصاد عندما تنتهي.'):t(`Time since the start at ${hour(r.at)}. Alert at ${hour(r.at+p*1000)}.`,`الوقت منذ البداية ${hour(r.at)}. التنبيه ${hour(r.at+p*1000)}.`);if($('rt').textContent!==m)$('rt').textContent=m;
 }
 function show(){
  document.documentElement.lang=ar?'ar':'en';document.documentElement.dir=ar?'rtl':'ltr';
@@ -310,7 +321,7 @@ function show(){
  $('when').textContent=state==='load'&&!locked?t('Loading the log…','جارٍ تحميل السجل…'):state==='off'?t('No connection to the log. Entries are kept on this phone.','لا يوجد اتصال بالسجل. تُحفظ البيانات على هذا الهاتف.'):locked?t('Sign in to open the log.','سجّل الدخول لفتح السجل.'):last?t('Last reading ','آخر قراءة ')+fmt(last.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('No reading yet.','لا توجد قراءة بعد.');
  $('n1').textContent=r.length;$('n2').textContent=a.length;$('n3').textContent=done;
  const ago=x=>x?t('Last: ','آخر مرة: ')+(day(x.at)===today()?hour(x.at):fmt(x.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):t('Nothing yet','لا يوجد بعد');
- $('s1').textContent=ago(all('readings')[0]);$('s2').textContent=ago(all('additions')[0]);$('s3').textContent=run?t('Running now, ends ','جارٍ الآن، ينتهي ')+hour(run.at+(run.mins||60)*6e4):t('3 to 6 times a day','من 3 إلى 6 مرات في اليوم');$('s4').textContent=t('All records and the pH chart','كل السجلات ومنحنى pH');
+ $('s1').textContent=ago(all('readings')[0]);$('s2').textContent=ago(all('additions')[0]);$('s3').textContent=run?t('Running since ','جارٍ منذ ')+hour(run.at):t('3 to 6 times a day','من 3 إلى 6 مرات في اليوم');$('s4').textContent=t('Records and pH chart','السجلات ومنحنى pH');
  const next=run?3:!r.length?1:!a.length?2:done<3?3:0;[1,2,3].forEach(i=>$('j'+i).className=i===next?'now':'');
  const w=Object.keys(box).length+Object.keys(pend).length;$('sync').textContent=w?t(`${w} kept on this phone, not sent yet.`,`${w} محفوظة على الهاتف ولم تُرسل بعد.`):state==='ok'?t('Everything is sent.','تم إرسال كل شيء.'):'';$('retry').hidden=!w;
  const n=done+1;$('hh').textContent=run||n<=6?t(`Harvest ${n}`,`الحصاد رقم ${n}`):t('6 harvests done today','تم 6 مرات حصاد اليوم');
@@ -319,6 +330,7 @@ function show(){
  $('sum').textContent=brief(g);$('wa').href='https://wa.me/?text='+encodeURIComponent(report());
  const every=cols.flatMap(all).sort((p,q)=>q.at-p.at),days=[...new Set(every.map(x=>day(x.at)))].slice(0,30);$('empty').hidden=days.length>0||state==='load';
  $('days').replaceChildren(...days.map((d,i)=>{const e=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('b'),u=document.createElement('ul'),x=every.filter(x=>day(x.at)===d);b.textContent=dayName(x[0].at);s.append(b,' · '+brief(ofDay(d)));u.append(...x.map(row));e.open=open.has(d)||(i===0&&!open.has('-'+d));e.ontoggle=()=>{open[e.open?'add':'delete'](d);open[e.open?'delete':'add']('-'+d)};e.append(s,u);return e}));
+ $('fin').textContent=a.length?t('Finished','خلصت'):t('No additions, finished','لا توجد إضافات، خلصت');step();
  draw();due();airShow();chips();
 }
 // Each list is shown as large buttons; the hidden list keeps the value
@@ -330,7 +342,15 @@ function tabNow(){const h=location.hash.slice(1);return ['m','a','h','days'].inc
 let said=null;
 const flash=(e,a,bad)=>{said=e?[e,a,bad]:null;const m=e?t(e,a):'';$('flash').textContent=m;$('flash').className=bad?'ho bad':'ho';$('flash').hidden=!m};
 const goHome=()=>{location.hash=''};
-addEventListener('hashchange',()=>{const h=tabNow();if(h!=='home')flash('');$('mok').textContent=$('aok').textContent=$('hok').textContent='';show();reason();scrollTo(0,0)});
+const flow=$('flow'),snapTo=i=>{flow.scrollTop=i==='a'?$('a').offsetTop:0;step()};
+const step=()=>{const n=flow.scrollTop>flow.clientHeight/2?2:1;$('step').textContent=t(`Step ${n} of 2`,`الخطوة ${n} من 2`)};
+flow.addEventListener('scroll',step,{passive:true});
+const noteA=(m,bad)=>{$('aw').textContent=m;$('aw').className=bad?'note bad':'note';$('aw').hidden=!m};
+// The second step ends the work, once today's readings are saved
+$('fin').onclick=()=>{if($('amt').value.trim()||$('item').value){$('ae').textContent=t('Save this addition first, or clear the amount.','احفظ هذه الإضافة أولًا، أو امسح الكمية.');if($('amt').value.trim())return;$('ae').textContent=''}
+ if($('ph').value.trim()||!ofDay(today())[0].length){$('me').textContent=t('Save the readings first.','احفظ القراءات أولًا.');snapTo('m');return}
+ const bad=said?.[2];goHome();if(!bad)flash("Today's work is done.",'خلصت شغل القراءات والإضافات.')};
+addEventListener('hashchange',()=>{const h=tabNow();if(h==='m'||h==='h'||h==='days')flash('');if(h!=='a')noteA('');$('mok').textContent=$('aok').textContent=$('hok').textContent='';show();reason();scrollTo(0,0);if(h==='m'||h==='a')snapTo(h)});
 $('home').onclick=goHome;
 // After a pH adjustment, ask for a new pH reading one hour later
 function due(){const a=all('additions').find(x=>x.why==='ph'&&day(x.at)===today()),w=a&&!all('readings').some(x=>x.at>a.at+50*6e4),n=w&&Date.now()>=a.at+H;$('due').hidden=!w;$('due').style.color=n?'var(--warn)':'';
@@ -368,7 +388,8 @@ $('mf').onsubmit=e=>{e.preventDefault();$('me').textContent=$('mok').textContent
  if(!check('me','ph',r.ph,0,14,1)||!check('me','temp',r.temp,0,60,1)||!check('me','depth',r.depth,1,100))return;
  if(['photo','photo2','photo3'].some(f=>$(f).files[0]&&!shots[f])){$('me').textContent=t('The photo is still loading. Save again in a moment.','الصورة ما زالت تُحمَّل. احفظ بعد لحظة.');return}
  const id=newId(r.at),b={...shots};$('mf').reset();shots.photo=shots.photo2=shots.photo3=null;$('prev').hidden=$('prev3').hidden=true;$('prev2').hidden=true;
- for(const f in b)if(b[f])keep(id+':'+f,b[f]);put('draft',null);store('readings',id,r);reason();goHome();const u=urgent(r);if(u)flash('This reading needs attention. Call the manager now.','هذه القراءة تحتاج إلى متابعة. اتصل بالمسؤول الآن.',1);else flash('Readings recorded.','تم تسجيل القراءات.');scrollTo(0,u?$('flash').offsetTop-20:0)};
+ for(const f in b)if(b[f])keep(id+':'+f,b[f]);put('draft',null);store('readings',id,r);reason();const u=urgent(r);if(u)flash('This reading needs attention. Call the manager now.','هذه القراءة تحتاج إلى متابعة. اتصل بالمسؤول الآن.',1);else flash('');
+ location.replace('#a');snapTo('a');noteA(u?said[1-(ar?0:1)]:t('Readings recorded. Now the additions.','تم تسجيل القراءات. الآن الإضافات.'),u)};
 // Only the items that fit the chosen reason are listed
 let auto='';
 const reason=()=>{const w=$('why').value,v=$('item').value,l=items.filter(o=>w==='ph'?phItems.includes(o.value):w==='feed'?!feedNot.includes(o.value):true);$('item').replaceChildren(...l);$('item').value=l.some(o=>o.value===v)?v:'';$('befL').hidden=w!=='ph';const p=all('readings')[0];if(w==='ph'&&['',auto].includes($('bef').value)&&p&&day(p.at)===today())$('bef').value=auto=String(p.ph);kind();chips()};
@@ -380,7 +401,7 @@ $('af').onsubmit=e=>{e.preventDefault();$('ae').textContent=$('aok').textContent
  if(!check('ae','bef',x.before,0,14,x.why==='ph'))return;
  if(!check('ae','amt',x.amount,0.01,100000,1))return;
  $('aok').textContent=t('Recorded: ','تم التسجيل: ')+line({...x,col:'additions'})+(x.why==='ph'?t('. Measure pH again at ','. أعد قياس pH الساعة ')+hour(x.at+H)+'.':'');$('af').reset();$('why').value=x.why;store('additions',newId(x.at),x);reason()};
-function form(x){hid=x?x.id:null;const n=Date.now();$('hs').value=loc(x?x.at:n-H);$('he').value=loc(x?.end||n);$('kg').value=x&&has(x.kg)?x.kg:'';$('hx').textContent=$('hok').textContent='';$('hf').hidden=false;show();$('kg').focus()}
+function form(x){hid=x?x.id:null;const n=Date.now();$('hs').value=x?loc(x.at):'';$('he').value=x?.end?loc(x.end):x&&n-x.at<3*H?loc(n):'';$('kg').value=x&&has(x.kg)?x.kg:'';$('hx').textContent=$('hok').textContent='';$('hf').hidden=false;show();$(!$('hs').value?'hs':!$('he').value?'he':'kg').focus()}
 $('start').onclick=()=>{$('hok').textContent='';const who=named();if(!who){$('hok').textContent=noName();return}if(running())return;wake();const n=Date.now();store('harvests',newId(n),{at:n,end:null,mins:+$('plan').value,kg:null,who})};
 $('stop').onclick=()=>{put('hushed',running().id);form(running())};$('hush').onclick=()=>{put('hushed',running().id);tick()};$('test').onclick=()=>{wake();setTimeout(beep,150)};$('past').onclick=()=>form();$('hc').onclick=()=>{$('hf').hidden=true;show()};
 $('hf').onsubmit=e=>{e.preventDefault();$('hx').textContent='';const who=named();if(!who){$('hx').textContent=noName();return}
@@ -391,7 +412,7 @@ $('hf').onsubmit=e=>{e.preventDefault();$('hx').textContent='';const who=named()
  if(!check('hx','kg',kg,0,500))return;
  const id=old?old.id:newId(a);$('hf').hidden=true;store('harvests',id,{at:a,end:b,mins:old?.mins||null,kg,who:old?.who||who});goHome();flash('Harvest saved.','تم حفظ الحصاد.');scrollTo(0,0)};
 
-show();reason();air();
+show();reason();air();if(['m','a'].includes(tabNow()))snapTo(tabNow());
 const ro=new ResizeObserver(draw);ro.observe($('days'));
 (async()=>{
  const c=get('cache',null);if(c)for(const k of cols)saved[k]=c[k]||{};
