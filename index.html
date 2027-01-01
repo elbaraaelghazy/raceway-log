@@ -66,15 +66,22 @@ body[data-tab=m],body[data-tab=a]{height:100dvh;overflow:hidden;display:flex;fle
 .f input,.f select,.f textarea{display:block;width:100%;min-height:50px;margin-top:6px;padding:10px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--bg)}
 .wide{grid-column:1/-1}#ph,#temp,#amt,#kg{font-size:22px;font-weight:700}.err{color:var(--warn);font-weight:700;margin:0 0 8px}.err:empty{display:none}
 summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:14px}.shot{display:flex;flex-direction:column;gap:8px;padding:14px;border:1.5px solid var(--line);border-radius:12px}.shot button{justify-content:center}.shot .go{min-height:56px;font-size:18px;margin-top:auto}.shot .prev{margin:0;align-self:center}
-.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;justify-content:center;min-height:54px;padding:8px 14px;border-width:1.5px;background:var(--bg);font-size:17px}.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:transparent;font-weight:700}.lab{font-weight:500}#m h2,#a h2{margin-bottom:8px}#m .f,#a .f{gap:12px 16px}#unit+.chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:6px}#unit+.chips button{min-height:44px;font-size:14px;padding:4px}#amt{min-height:94px}#a .save{font-size:17px;padding:8px}#a .chips button{min-height:48px}#item+.chips{display:grid;grid-template-columns:repeat(auto-fit,minmax(104px,1fr))}#item+.chips button{font-size:15px;line-height:1.25;padding:6px;min-height:52px}.save{width:100%;max-width:460px;justify-content:center;min-height:62px;font-size:20px}#airN{margin:0;font-weight:500}
-.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}#ph,#temp,#amt{font-size:30px;min-height:68px;text-align:center}.shot .pk{border:0;min-height:44px;padding:4px;font-size:14px;text-decoration:underline}.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shot{padding:8px;gap:4px;text-align:center}.shot small{font-size:13px}.shot .go{min-height:52px;padding:6px}.shot .prev{max-height:72px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-top:8px}.chips button{flex:1 1 auto;justify-content:center;min-height:54px;padding:8px 14px;border-width:1.5px;background:var(--bg);font-size:17px}.chips button[aria-pressed=true]{background:var(--act);color:var(--onact);border-color:transparent;font-weight:700}.lab{font-weight:500}#m h2,#a h2{margin-bottom:8px}#m .f{gap:9px 16px}#m .shot .pk{min-height:40px}#tiles h3{font-size:16px;margin:8px 0 6px}#tiles .g{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}#tiles .g.one{grid-template-columns:minmax(0,1fr);margin-top:8px}
+.tile{position:relative}.tile>button:first-child{width:100%;height:82px;padding:4px;font-size:15px;flex-direction:column;justify-content:center;gap:2px;line-height:1.25;background:var(--bg);border-width:1.5px;touch-action:manipulation}.one .tile>button:first-child{height:60px}.tile b{font-size:16px}.tile b:empty{display:none}.tile.on>button:first-child{background:var(--act);color:var(--onact);border-color:transparent}
+.tile.on>button:first-child{padding-inline-end:40px}.tile .less{position:absolute;inset-block:0;inset-inline-end:0;width:38px;min-height:0;padding:0;justify-content:center;border:0;border-inline-start:1px solid color-mix(in srgb,var(--onact) 40%,transparent);border-radius:0;color:var(--onact);font-size:26px;font-weight:700;line-height:1}.one .tile .less{width:64px}#a .save{margin-top:12px}.phH{display:flex;justify-content:space-between;align-items:center;gap:12px}#phV{font-size:54px;font-weight:700;line-height:1.1;direction:ltr}.phRow{display:flex;gap:10px;align-items:center;direction:ltr}.phRow button{flex:none;width:52px;min-height:52px;padding:0;justify-content:center;font-size:28px;font-weight:700}
+.f #phS{flex:1;appearance:none;-webkit-appearance:none;width:100%;height:56px;min-height:56px;margin:0;padding:0;border:0;background:transparent;cursor:pointer}
+#phS::-webkit-slider-runnable-track{height:20px;border-radius:10px;background:linear-gradient(90deg,#d9532c,#e9b11c 24%,#2f9e4f 30%,#2f9e4f 50%,#e9b11c 60%,#d9532c 72%)}#phS::-moz-range-track{height:20px;border-radius:10px;background:linear-gradient(90deg,#d9532c,#e9b11c 24%,#2f9e4f 30%,#2f9e4f 50%,#e9b11c 60%,#d9532c 72%)}
+#phS::-webkit-slider-thumb{-webkit-appearance:none;width:44px;height:44px;margin-top:-12px;border-radius:50%;background:#fff;border:5px solid #0f5c35;box-shadow:0 2px 6px #0006}#phS::-moz-range-thumb{width:36px;height:36px;border-radius:50%;background:#fff;border:5px solid #0f5c35}#phBox.un #phS{opacity:.55}
+.phT{display:flex;justify-content:space-between;direction:ltr;margin:0 74px;font-size:14px}.phT i{font-style:normal;width:18px;text-align:center}
+.save{width:100%;max-width:460px;justify-content:center;min-height:62px;font-size:20px}#airN{margin:0;font-weight:500}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:14px}.shot .pk{border:0;min-height:44px;padding:4px;font-size:14px;text-decoration:underline}.shots{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}.shot{padding:8px;gap:4px;text-align:center}.shot small{font-size:13px}.shot .go{min-height:52px;padding:6px}.shot .prev{max-height:72px}
 .prev{max-width:100%;max-height:220px;border-radius:10px;margin-top:10px}.ok{font-weight:700;margin:12px 0 0}.ok:empty{display:none}
 </style>
 <div id="flow" class="scr">
 <section id="m" class="band"><div class="in"><h2 data-ar="قراءات اليوم">Readings today</h2><p id="due" style="font-weight:700;font-size:18px" hidden></p>
 <form id="mf" class="f" novalidate>
-<div class="wide pair"><label><span>pH</span><input id="ph" type="text" inputmode="decimal" autocomplete="off"></label>
-<label><span data-ar="حرارة الماء (°م)">Water temperature (°C)</span><input id="temp" type="text" inputmode="decimal" autocomplete="off"></label></div>
+<div class="wide" id="phBox"><div class="phH"><span class="lab" id="phL" data-ar="حرّك المؤشر على قيمة pH">Slide to the pH value</span><output id="phV" for="phS">–</output></div><input id="ph" type="text" hidden>
+<div class="phRow"><button id="phD" type="button" aria-label="-0.1">−</button><input id="phS" type="range" min="5" max="12" step="0.1" value="8" aria-labelledby="phL"><button id="phU" type="button" aria-label="+0.1">+</button></div><div class="phT" aria-hidden="true"><i>5</i><i>6</i><i>7</i><i>8</i><i>9</i><i>10</i><i>11</i><i>12</i></div></div>
 <p id="airN" class="wide" hidden></p>
 <div class="wide shots">
 <div class="shot"><b data-ar="زجاجة العينة">Sample bottle</b><small data-ar="خلفية بيضاء">White background</small><img id="prev3" class="prev" alt="Sample bottle" hidden><input id="photo3" type="file" accept="image/*" hidden><button type="button" class="go" data-cam="photo3" data-ar="صوّر">Take photo</button><button type="button" class="pk" data-pick="photo3" data-ar="من الصور">From photos</button></div>
@@ -90,15 +97,9 @@ summary{cursor:pointer;min-height:44px;padding:9px 0;font-weight:500}.shots{disp
 </form></div></section>
 
 <section id="a" class="band" style="background:var(--soft)"><div class="in"><h2 data-ar="الإضافات">Additions</h2><p id="aw" class="note" role="status" hidden></p>
-<form id="af" class="f" novalidate>
-<div class="wide"><span class="lab" data-ar="سبب الإضافة">Reason</span><select id="why" hidden><option value="ph" data-ar="ضبط pH">Adjust pH</option><option value="feed" data-ar="تغذية الطحالب">Feed the algae</option><option value="other" data-ar="سبب آخر">Other</option></select></div>
-<label id="befL"><span data-ar="قراءة pH قبل الإضافة">pH before adding</span><input id="bef" type="text" inputmode="decimal" autocomplete="off"></label>
-<div class="wide"><span class="lab" data-ar="المادة">Item</span><select id="item" hidden><option value="" data-ar="اختر">Choose</option><option value="urea" data-ar="يوريا">Urea</option><option value="npk" data-ar="سماد NPK">NPK fertilizer</option><option value="ammonium" data-ar="سماد أمونيوم">Ammonium fertilizer</option><option value="nitrate" data-ar="سماد نترات">Nitrate fertilizer</option><option value="phosphate" data-ar="سماد فوسفات">Phosphate fertilizer</option><option value="mgso4" data-ar="كبريتات ماغنسيوم">Magnesium sulfate</option><option value="micro" data-ar="حديد أو عناصر صغرى">Iron or micronutrients</option><option value="soda" data-ar="صودا آش">Soda ash</option><option value="bicarb" data-ar="بيكربونات صوديوم">Sodium bicarbonate</option><option value="co2" data-ar="ثاني أكسيد الكربون">CO₂</option><option value="acid" data-ar="حمض">Acid</option><option value="water" data-ar="ماء">Water</option><option value="other" data-ar="مادة أخرى">Other</option></select></div>
-<label id="otherL" hidden><span data-ar="اسم المادة">Item name</span><input id="other" maxlength="80"></label>
-<div class="wide pair"><label><span data-ar="الكمية">Amount</span><input id="amt" type="text" inputmode="decimal" autocomplete="off"></label>
-<div><span class="lab" data-ar="الوحدة">Unit</span><select id="unit" hidden><option value="g" data-ar="جرام">grams</option><option value="kg" data-ar="كيلوجرام">kilograms</option><option value="mL" data-ar="مليلتر">milliliters</option><option value="L" data-ar="لتر">liters</option></select></div></div>
-<div class="wide"><p id="ae" class="err" role="alert"></p><p id="aok" class="ok" role="status" style="margin:0 0 8px"></p><div class="pair" style="gap:10px"><button class="go save" data-ar="احفظ الإضافة">Save addition</button><button id="fin" type="button" class="save"></button></div></div>
-</form></div></section>
+<p style="margin:0;font-size:14px" data-ar="الضغطة 1 كجم، والحديد والعناصر الصغرى 100 جرام">A tap is 1 kg, iron and trace elements 100 g</p>
+<form id="af" novalidate><!-- names of materials and units, also for older entries --><select id="item" hidden><option value="" data-ar="اختر">Choose</option><option value="urea" data-ar="يوريا">Urea</option><option value="npk" data-ar="سماد NPK">NPK fertilizer</option><option value="ammonium" data-ar="سماد أمونيوم">Ammonium fertilizer</option><option value="nitrate" data-ar="سماد نترات">Nitrate fertilizer</option><option value="phosphate" data-ar="سماد فوسفات">Phosphate fertilizer</option><option value="mgso4" data-ar="كبريتات ماغنسيوم">Magnesium sulfate</option><option value="micro" data-ar="حديد أو عناصر صغرى">Iron or micronutrients</option><option value="soda" data-ar="صودا آش">Soda ash</option><option value="bicarb" data-ar="بيكربونات صوديوم">Sodium bicarbonate</option><option value="co2" data-ar="ثاني أكسيد الكربون">CO₂</option><option value="acid" data-ar="حمض">Acid</option><option value="water" data-ar="ماء">Water</option><option value="other" data-ar="مادة أخرى">Other</option><option value="Ammonium nitrate" data-ar="نترات أمونيوم">Ammonium nitrate</option><option value="Calcium nitrate" data-ar="نترات كالسيوم">Calcium nitrate</option><option value="Potassium nitrate" data-ar="نترات بوتاسيوم">Potassium nitrate</option><option value="Middle Fert 10-50-10" data-ar="ميدل فيرت">Middle Fert</option><option value="Iron" data-ar="حديد">Iron</option><option value="Trace elements" data-ar="عناصر صغرى">Trace elements</option></select><select id="unit" hidden><option value="g" data-ar="جرام">grams</option><option value="kg" data-ar="كيلوجرام">kilograms</option><option value="mL" data-ar="مليلتر">milliliters</option><option value="L" data-ar="لتر">liters</option></select>
+<div id="tiles"></div><p id="ae" class="err" role="alert"></p><button class="go save" id="fin"></button></form></div></section>
 </div>
 
 <style>#clock{font-size:clamp(56px,16vw,104px);font-weight:700;line-height:1.1;direction:ltr;text-align:start;font-variant-numeric:tabular-nums;margin:0}[dir=rtl] #clock{text-align:end}#clock.over{color:var(--warn)}#track{height:16px;border-radius:8px;background:var(--soft);overflow:hidden;margin:8px 0 12px}#fill{height:100%;width:0;background:#e9b11c}#pips{display:flex;gap:8px;margin:0 0 16px;max-width:460px}#pips i{flex:1;height:26px;border-radius:6px;border:2px solid var(--act)}#pips i.d{background:var(--act)}#pips i.r{background:#e9b11c}#pips i.x{border-style:dashed}#hf{margin-top:18px}</style>
@@ -134,7 +135,7 @@ const shots={photo3:null,photo:null,photo2:null},saved={readings:{},additions:{}
 const box=get('outbox',{});
 const t=(e,a)=>ar?a:e,has=v=>v!==null&&v!==undefined&&v!=='';
 const statics=[...document.querySelectorAll('[data-ar]')].map(e=>[e,e.textContent,e.dataset.ar]);
-const items=[...$('item').options],phItems=['','soda','bicarb','co2','acid','other'],feedNot=['soda','co2','acid','water'];
+const items=[...$('item').options];
 const label=(id,v)=>(id==='item'?items:[...$(id).options]).find(o=>o.value===v)?.textContent||v||'';
 const fmt=(n,o)=>new Date(n).toLocaleString(ar?'ar-EG':'en-GB',o),hour=n=>fmt(n,{hour:'2-digit',minute:'2-digit'}),dayName=n=>fmt(n,{weekday:'long',day:'numeric',month:'long'});
 const day=n=>new Date(n).toDateString(),today=()=>day(Date.now());
@@ -148,15 +149,29 @@ const running=()=>all('harvests').find(x=>!x.end);
 // on the phone, so the current value is still known for a day without internet
 const POND={lat:24.0889,lon:32.8998};let sky=get('air',null),skyAsk=0;
 const airNow=()=>{const n=Date.now(),p=sky?.p;if(!p||n-sky.at>24*H)return null;const i=p.findIndex(x=>x[0]>n);if(i<1)return i===0&&p[0][0]-n<H?p[0][1]:null;const [a,b]=[p[i-1],p[i]];return b[0]-a[0]>6*H?null:Math.round((a[1]+(b[1]-a[1])*(n-a[0])/(b[0]-a[0]))*10)/10};
+// Water temperature is estimated, not measured: heat balance of an open, mixed pond (sun, sky, wind,
+// evaporation). The first forecast day is repeated until it settles, then run on to the present hour
+function waterNow(){
+ const p=sky?.p,n=Date.now();if(airNow()===null||!p||p.length<25||p[0].length<5)return null;const t0=p[0][0],R=Math.PI/180,dt=600;
+ const dep=(all('readings').find(x=>x.depth>=5&&x.depth<=100)?.depth||25)/100,sat=c=>.6108*Math.exp(17.27*c/(c+237.3));
+ const at=ms=>{let i=p.findIndex(x=>x[0]>ms);i=i<1?p.length-1:i;const a=p[i-1],b=p[i],f=Math.min(1,Math.max(0,(ms-a[0])/(b[0]-a[0])));return a.map((v,k)=>v+(b[k]-v)*f)};
+ const flow=(w,ms)=>{const [,T,h,u,c]=at(ms),d=new Date(ms),N=(ms-Date.UTC(d.getUTCFullYear(),0,1))/864e5,dec=-23.44*Math.cos(2*Math.PI/365*(N+10))*R,ha=((ms%864e5)/36e5+POND.lon/15-12)*15*R,la=POND.lat*R,C=c/100;
+  const e=Math.sin(la)*Math.sin(dec)+Math.cos(la)*Math.cos(dec)*Math.cos(ha),sun=e>.02?1098*e*Math.exp(-.057/e)*(1-.75*C**3.4)*.94:0,ea=sat(T)*h/100,K=T+273.15;
+  const sky0=1.24*(ea*10/K)**(1/7)*(1+.22*C*C),f=74.4*(1+.536*u*.5);
+  return sun+.97*5.67e-8*(Math.min(1,sky0)*K**4-(w+273.15)**4)-f*(sat(w)-ea)-f*.066*(w-T)};
+ let w=p[0][1];for(let k=0;k<5;k++)for(let s=0;s<86400;s+=dt)w+=flow(w,t0+s*1000)*dt/(4.18e6*dep);
+ for(let m=t0;m<n;m+=dt*1000)w+=flow(w,m)*dt/(4.18e6*dep);return w>0&&w<50?Math.round(w):null;
+}
 async function air(){
  if(Date.now()-skyAsk<3e5)return;skyAsk=Date.now();
  try{const r=await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${POND.lat}&lon=${POND.lon}`);if(!r.ok)throw 0;
-  const p=(await r.json()).properties.timeseries.slice(0,40).map(x=>[Date.parse(x.time),x.data.instant.details.air_temperature]).filter(x=>x[0]&&typeof x[1]==='number');if(p.length){sky={at:Date.now(),p};put('air',sky)}}catch{skyAsk=0}
+  const p=(await r.json()).properties.timeseries.slice(0,40).map(x=>{const d=x.data.instant.details;return [Date.parse(x.time),d.air_temperature,d.relative_humidity??40,d.wind_speed??3,d.cloud_area_fraction??0]}).filter(x=>x[0]&&typeof x[1]==='number');if(p.length){sky={at:Date.now(),p};put('air',sky)}}catch{skyAsk=0}
  airShow();
 }
-function airShow(){const v=airNow(),x=v===null;$('air').hidden=$('airN').hidden=x;if(x)return;const d='\u2066'+v+' °C\u2069';$('airT').textContent=t('Air in Aswan now: ','حرارة الجو في أسوان الآن: ')+d;$('airN').textContent=t(`Air now: ${d}, saved with the reading by itself.`,`حرارة الجو الآن ${d} وتُحفظ مع القراءة تلقائيًا.`)}
+function airShow(){const v=airNow(),x=v===null;$('air').hidden=$('airN').hidden=x;if(x)return;const d='\u2066'+v+' °C\u2069';$('airT').textContent=t('Air in Aswan now: ','حرارة الجو في أسوان الآن: ')+d;const w=waterNow(),wt=w===null?'':t(', water about ','، الماء تقريبًا ')+'\u2066'+w+' °C\u2069';$('airN').textContent=t(`Air ${d}${wt}. Saved by itself.`,`الجو ${d}${wt}. تُحفظ تلقائيًا.`)}
 // Saved at the start of the notes, a column the Google Sheet already has
-const noteT=n=>String(n||'').replace(/^Air (-?[\d.]+) °C/,(_,v)=>t('air ','الجو ')+'\u2066'+v+' °C\u2069');
+const noteT=n=>String(n||'').replace(/^Air (-?[\d.]+) °C(?:, water est\. (\d+) °C)?/,(_,v,w)=>t('air ','الجو ')+'\u2066'+v+' °C\u2069'+(w?t(', water about ','، الماء تقريبًا ')+'\u2066'+w+' °C\u2069':''));
+const est=x=>x&&/^Air -?[\d.]+ °C, water est\. (\d+) °C/.exec(x.notes||'')?.[1];
 
 // Every call goes to the Google script in the manager's account
 async function api(q){
@@ -191,20 +206,20 @@ $('gf').onsubmit=async e=>{e.preventDefault();const id=west($('uid').value),pw=w
  // Entries still on this phone must be sent by the person who made them
  if(wait&&me&&id.toLowerCase()!==me.id.toLowerCase()){$('ge').textContent=t(`${me.name} still has entries on this phone. ${me.name} must sign in first.`,`ما زالت بيانات ${me.name} على هذا الهاتف. يجب أن يسجّل ${me.name} الدخول أولًا.`);return}
  $('gob').disabled=true;$('ge').textContent=t('Checking…','جارٍ التحقق…');
- try{const r=await api({action:'login',id,password:pw});token=r.token;me=r.me;put('token',token);put('user',me);locked=false;state='load';$('gf').reset();$('upw').type='password';$('ge').textContent='';show();reason();await load();send()}
+ try{const r=await api({action:'login',id,password:pw});token=r.token;me=r.me;put('token',token);put('user',me);locked=false;state='load';$('gf').reset();$('upw').type='password';$('ge').textContent='';show();await load();send()}
  catch(e){$('ge').textContent=e?.code==='login'?t('The ID or password is not correct.','رقم المستخدم أو كلمة المرور غير صحيحة.'):e?.code==='wait'?t('Too many tries. Wait 10 minutes, then try again.','محاولات كثيرة. انتظر 10 دقائق ثم حاول مرة أخرى.'):t('No connection. Try again.','لا يوجد اتصال. حاول مرة أخرى.')}
  $('gob').disabled=false};
 
 const shrink=f=>new Promise((ok,no)=>{const i=new Image,u=URL.createObjectURL(f);i.onerror=no;i.onload=()=>{const s=Math.min(1,1600/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*s;c.height=i.height*s;c.getContext('2d').drawImage(i,0,0,c.width,c.height);URL.revokeObjectURL(u);c.toBlob(b=>b?ok(b):no(),'image/jpeg',.88)};i.src=u});
 
-const urgent=r=>r.paddle==='off'||r.ph<6||r.ph>9.5||r.temp>35;
+const urgent=r=>r.paddle==='off'||r.ph<6||r.ph>9.5||r.temp>35||est(r)>35;
 const line=x=>{
  if(x.col==='readings')return ['pH '+x.ph,has(x.temp)&&x.temp+' °C',has(x.no2)&&'NO₂ '+x.no2+t(' mg/L',' ملجم/لتر'),has(x.depth)&&t('depth ','العمق ')+x.depth+t(' cm',' سم'),x.paddle==='off'&&t('paddlewheel stopped','البدّال متوقف'),noteT(x.notes)].filter(Boolean).join(t(', ','، '));
  if(x.col==='additions')return (x.item==='other'?x.name:label('item',x.item))+' '+x.amount+' '+label('unit',x.unit)+(x.why==='ph'?t(', to adjust pH','، لضبط pH')+(has(x.before)?t(' from ',' من ')+x.before:''):'');
  return t('Harvest ','حصاد ')+(x.end?hour(x.at)+' – '+hour(x.end)+t(', ','، ')+Math.round((x.end-x.at)/6e4)+t(' min',' دقيقة')+t(', ','، ')+(has(x.kg)?x.kg+t(' kg',' كجم'):t('not weighed','لم يوزن')):hour(x.at)+t(' (running)',' (جارٍ)'));
 };
 const ofDay=d=>cols.map(c=>all(c).filter(x=>day(x.at)===d)),kgs=h=>Math.round(h.reduce((s,x)=>s+(x.kg||0),0)*100)/100;
-const brief=([r,a,h])=>[r.length&&'pH '+r[0].ph,r.length&&has(r[0].temp)&&r[0].temp+' °C',t(`additions: ${a.length}`,`الإضافات: ${a.length}`),t(`harvests: ${h.length}`,`الحصاد: ${h.length}`),kgs(h)&&kgs(h)+t(' kg wet paste',' كجم عجينة رطبة')].filter(Boolean).join(t(', ','، '));
+const brief=([r,a,h])=>[r.length&&'pH '+r[0].ph,r.length&&(has(r[0].temp)?r[0].temp+' °C':est(r[0])&&t('water about ','الماء تقريبًا ')+'\u2066'+est(r[0])+' °C\u2069'),t(`additions: ${a.length}`,`الإضافات: ${a.length}`),t(`harvests: ${h.length}`,`الحصاد: ${h.length}`),kgs(h)&&kgs(h)+t(' kg wet paste',' كجم عجينة رطبة')].filter(Boolean).join(t(', ','، '));
 const report=()=>{const g=ofDay(today());return [t('Raceway report ','تقرير الحوض ')+dayName(Date.now()),$('who').value,brief(g),'',...g.flat().sort((a,b)=>a.at-b.at).map(x=>hour(x.at)+'  '+line(x)+(x.photo||x.photo3||x.photo2||pend[x.id+':photo']||pend[x.id+':photo3']||pend[x.id+':photo2']?t(' (photos in log)',' (الصور في السجل)'):''))].join('\n')};
 
 function draw(){
@@ -317,7 +332,7 @@ function show(){
  statics.forEach(([e,en,a])=>e.textContent=ar?a:en);$('lang').textContent=ar?'English':'العربية';$('gate').hidden=!locked;$('entry').hidden=locked;$('dlog').hidden=locked;$('jobs').hidden=locked;if(locked)$('flash').hidden=true;document.body.dataset.tab=locked?'home':tabNow();$('who').value=me?me.name:'';$('asName').textContent=me?me.name:'';
 
  const g=ofDay(today()),[r,a,h]=g,last=locked?null:all('readings')[0],run=running(),done=h.filter(x=>x.end).length;
- $('big').textContent=last?'pH '+last.ph:'pH –';$('big2').textContent=last&&has(last.temp)?last.temp+' °C':'';pondOn=last?.paddle!=='off';
+ $('big').textContent=last?'pH '+last.ph:'pH –';$('big2').textContent=!last?'':has(last.temp)?last.temp+' °C':est(last)?'≈ '+est(last)+' °C':'';pondOn=last?.paddle!=='off';
  $('when').textContent=state==='load'&&!locked?t('Loading the log…','جارٍ تحميل السجل…'):state==='off'?t('No connection to the log. Entries are kept on this phone.','لا يوجد اتصال بالسجل. تُحفظ البيانات على هذا الهاتف.'):locked?t('Sign in to open the log.','سجّل الدخول لفتح السجل.'):last?t('Last reading ','آخر قراءة ')+fmt(last.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'}):t('No reading yet.','لا توجد قراءة بعد.');
  $('n1').textContent=r.length;$('n2').textContent=a.length;$('n3').textContent=done;
  const ago=x=>x?t('Last: ','آخر مرة: ')+(day(x.at)===today()?hour(x.at):fmt(x.at,{day:'numeric',month:'short',hour:'2-digit',minute:'2-digit'})):t('Nothing yet','لا يوجد بعد');
@@ -330,11 +345,11 @@ function show(){
  $('sum').textContent=brief(g);$('wa').href='https://wa.me/?text='+encodeURIComponent(report());
  const every=cols.flatMap(all).sort((p,q)=>q.at-p.at),days=[...new Set(every.map(x=>day(x.at)))].slice(0,30);$('empty').hidden=days.length>0||state==='load';
  $('days').replaceChildren(...days.map((d,i)=>{const e=document.createElement('details'),s=document.createElement('summary'),b=document.createElement('b'),u=document.createElement('ul'),x=every.filter(x=>day(x.at)===d);b.textContent=dayName(x[0].at);s.append(b,' · '+brief(ofDay(d)));u.append(...x.map(row));e.open=open.has(d)||(i===0&&!open.has('-'+d));e.ontoggle=()=>{open[e.open?'add':'delete'](d);open[e.open?'delete':'add']('-'+d)};e.append(s,u);return e}));
- $('fin').textContent=a.length?t('Finished','خلصت'):t('No additions, finished','لا توجد إضافات، خلصت');step();
- draw();due();airShow();chips();
+ tiles();step();
+ draw();due();airShow();chips();phShow();
 }
 // Each list is shown as large buttons; the hidden list keeps the value
-function chips(){for(const i of ['paddle','why','item','unit','plan']){const s=$(i);let c=s.nextElementSibling;if(!c?.classList.contains('chips')){c=document.createElement('div');c.className='chips';c.setAttribute('role','group');s.after(c)}c.setAttribute('aria-label',s.previousElementSibling.textContent);
+function chips(){for(const i of ['paddle','plan']){const s=$(i);let c=s.nextElementSibling;if(!c?.classList.contains('chips')){c=document.createElement('div');c.className='chips';c.setAttribute('role','group');s.after(c)}c.setAttribute('aria-label',s.previousElementSibling.textContent);
  const o=[...s.options].filter(x=>x.value);if(c.children.length!==o.length||o.some((x,n)=>c.children[n].dataset.v!==x.value))c.replaceChildren(...o.map(x=>{const b=btn('',()=>{s.value=x.value;s.dispatchEvent(new Event('change',{bubbles:true}));chips()});b.dataset.v=x.value;return b}));
  o.forEach((x,n)=>{const b=c.children[n];b.textContent=x.textContent;b.setAttribute('aria-pressed',x.value===s.value)})}}
 // The address holds the open screen, so the phone's back button returns home
@@ -346,19 +361,15 @@ const flow=$('flow'),snapTo=i=>{flow.scrollTop=i==='a'?$('a').offsetTop:0;step()
 const step=()=>{const n=flow.scrollTop>flow.clientHeight/2?2:1;$('step').textContent=t(`Step ${n} of 2`,`الخطوة ${n} من 2`)};
 flow.addEventListener('scroll',step,{passive:true});
 const noteA=(m,bad)=>{$('aw').textContent=m;$('aw').className=bad?'note bad':'note';$('aw').hidden=!m};
-// The second step ends the work, once today's readings are saved
-$('fin').onclick=()=>{if($('amt').value.trim()||$('item').value){$('ae').textContent=t('Save this addition first, or clear the amount.','احفظ هذه الإضافة أولًا، أو امسح الكمية.');if($('amt').value.trim())return;$('ae').textContent=''}
- if($('ph').value.trim()||!ofDay(today())[0].length){$('me').textContent=t('Save the readings first.','احفظ القراءات أولًا.');snapTo('m');return}
- const bad=said?.[2];goHome();if(!bad)flash("Today's work is done.",'خلصت شغل القراءات والإضافات.')};
-addEventListener('hashchange',()=>{const h=tabNow();if(h==='m'||h==='h'||h==='days')flash('');if(h!=='a')noteA('');$('mok').textContent=$('aok').textContent=$('hok').textContent='';show();reason();scrollTo(0,0);if(h==='m'||h==='a')snapTo(h)});
+addEventListener('hashchange',()=>{const h=tabNow();if(h==='m'||h==='h'||h==='days')flash('');if(h!=='a')noteA('');$('mok').textContent=$('hok').textContent='';show();scrollTo(0,0);if(h==='m'||h==='a')snapTo(h)});
 $('home').onclick=goHome;
 // After a pH adjustment, ask for a new pH reading one hour later
 function due(){const a=all('additions').find(x=>x.why==='ph'&&day(x.at)===today()),w=a&&!all('readings').some(x=>x.at>a.at+50*6e4),n=w&&Date.now()>=a.at+H;$('due').hidden=!w;$('due').style.color=n?'var(--warn)':'';
  const m=!w?'':n?t('Measure pH again now, to check the adjustment.','أعد قياس pH الآن للتأكد من الضبط.'):t('pH was adjusted. Measure it again at ','تم ضبط pH. أعد القياس الساعة ')+hour(a.at+H)+'.';if($('due').textContent!==m)$('due').textContent=m;if(n&&!running()){$('j2').className=$('j3').className='';$('j1').className='now'}}
 setInterval(due,2e4);
 $('change').onclick=()=>{const w=Object.keys(box).length+Object.keys(pend).length;if(w){$('sync').textContent=t('Send the entries on this phone before you sign out.','أرسل البيانات المحفوظة على الهاتف قبل تسجيل الخروج.');return}
- token='';me=null;locked=true;for(const c of cols)saved[c]={};for(const k in seen)delete seen[k];['token','user','cache','draft'].forEach(k=>put(k,null));$('mf').reset();show();$('uid').focus()};
-$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('lang',ar?'ar':'en')}catch{}show();say(camMsg);reason();if(said)flash(...said)};
+ token='';me=null;locked=true;for(const c of cols)saved[c]={};for(const k in seen)delete seen[k];['token','user','cache','draft','cart'].forEach(k=>put(k,null));$('mf').reset();$('ph').value='';cart={};show();$('uid').focus()};
+$('lang').onclick=()=>{ar=!ar;try{localStorage.setItem('lang',ar?'ar':'en')}catch{}show();say(camMsg);if(said)flash(...said)};
 $('retry').onclick=send;addEventListener('online',send);setInterval(()=>{if(Object.keys(box).length+Object.keys(pend).length)send()},6e4);setInterval(load,3e5);addEventListener('visibilitychange',()=>{if(!document.hidden){load();air()}});setInterval(()=>{air();airShow()},6e5);addEventListener('online',air);setInterval(tick,1000);
 $('copy').onclick=async()=>{try{await navigator.clipboard.writeText(report());$('copy').textContent=t('Copied','تم النسخ')}catch{$('copy').textContent=t('Could not copy','تعذر النسخ')}};
 const named=()=>me?me.name:'',noName=()=>t('Sign in first.','سجّل الدخول أولًا.');
@@ -366,7 +377,7 @@ const check=(e,i,v,lo,hi,need)=>{if(v===null&&!need)return true;if(v!==null&&v>=
 
 for(const [f,v] of [['photo3','prev3'],['photo','prev'],['photo2','prev2']])$(f).onchange=async()=>{const x=$(f).files[0];shots[f]=null;$(v).hidden=true;$('me').textContent='';if(!x)return;try{const b=await shrink(x);if($(f).files[0]!==x)return;shots[f]=b;$(v).src=URL.createObjectURL(b);$(v).hidden=false}catch{$(f).value='';$('me').textContent=t('This photo could not be opened. Take it again.','تعذر فتح الصورة. صوّرها مرة أخرى.')}};
 // Phones open their own camera; a computer uses the live camera in the page
-const views={photo3:'prev3',photo:'prev',photo2:'prev2'},drafts=['ph','temp','paddle','depth','notes'];
+const views={photo3:'prev3',photo:'prev',photo2:'prev2'},drafts=['ph','paddle','depth','notes'];
 let stream=null,target='',nocam=false,camMsg='';
 const say=m=>{camMsg=m;$('camN').hidden=!m;$('camN').textContent=m?t('The camera could not open. Take the photo with the phone camera, then tap "From photos".','تعذر فتح الكاميرا. صوّر بكاميرا الهاتف ثم اضغط "من الصور".'):''};
 const file=(f,cam)=>{const i=$(f);if(cam)i.setAttribute('capture','environment');else i.removeAttribute('capture');i.click()};
@@ -380,27 +391,43 @@ $('snap').onclick=()=>{const v=$('live'),c=document.createElement('canvas');if(!
 $('camX').onclick=shut;$('cam').addEventListener('close',shut);
 for(const b of document.querySelectorAll('[data-cam]'))b.onclick=()=>cam(b.dataset.cam);
 for(const b of document.querySelectorAll('[data-pick]'))b.onclick=()=>file(b.dataset.pick,false);
+const phSet=v=>{v=Math.min(12,Math.max(5,Math.round(v*10)/10));$('phS').value=v;$('ph').value=v.toFixed(1);phShow();$('me').textContent='';$('ph').dispatchEvent(new Event('input',{bubbles:true}))};
+const phShow=()=>{const v=$('ph').value;$('phV').textContent=v||'–';$('phBox').className=v?'wide':'wide un';if(v)$('phS').value=v;else{const l=all('readings')[0];$('phS').value=l?Math.min(12,Math.max(5,l.ph)):8}};
+for(const e of ['input','pointerup'])$('phS').addEventListener(e,x=>{x.stopPropagation();phSet(+$('phS').value)});
+$('phD').onclick=()=>phSet(+$('phS').value-.1);$('phU').onclick=()=>phSet(+$('phS').value+.1);
 // Android may close the page while its camera is open, so typed numbers are kept
 $('mf').addEventListener('input',()=>put('draft',{at:Date.now(),v:drafts.map(i=>$(i).value)}));
 {const d=get('draft',null);if(d&&Date.now()-d.at<36e5)drafts.forEach((i,n)=>{if(d.v[n])$(i).value=d.v[n]})}
-$('mf').onsubmit=e=>{e.preventDefault();$('me').textContent=$('mok').textContent='';const who=named();if(!who){$('me').textContent=noName();return}
- const r={at:Date.now(),who,ph:num($('ph').value),temp:num($('temp').value),depth:num($('depth').value),paddle:$('paddle').value,notes:$('notes').value.trim()};const v=airNow();if(v!==null)r.notes='Air '+v+' °C'+(r.notes?'. '+r.notes:'');
- if(!check('me','ph',r.ph,0,14,1)||!check('me','temp',r.temp,0,60,1)||!check('me','depth',r.depth,1,100))return;
+$('mf').onsubmit=e=>{e.preventDefault();$('me').textContent='';const who=named();if(!who){$('me').textContent=noName();return}
+ const r={at:Date.now(),who,ph:num($('ph').value),temp:null,depth:num($('depth').value),paddle:$('paddle').value,notes:$('notes').value.trim()};const v=airNow();const wn=waterNow();if(v!==null)r.notes='Air '+v+' °C'+(wn===null?'':', water est. '+wn+' °C')+(r.notes?'. '+r.notes:'');
+ if(r.ph===null){$('me').textContent=t('Slide to the pH value first.','حرّك المؤشر على قيمة pH أولًا.');$('phS').focus();return}
+ if(!check('me','depth',r.depth,1,100))return;
  if(['photo','photo2','photo3'].some(f=>$(f).files[0]&&!shots[f])){$('me').textContent=t('The photo is still loading. Save again in a moment.','الصورة ما زالت تُحمَّل. احفظ بعد لحظة.');return}
- const id=newId(r.at),b={...shots};$('mf').reset();shots.photo=shots.photo2=shots.photo3=null;$('prev').hidden=$('prev3').hidden=true;$('prev2').hidden=true;
- for(const f in b)if(b[f])keep(id+':'+f,b[f]);put('draft',null);store('readings',id,r);reason();const u=urgent(r);if(u)flash('This reading needs attention. Call the manager now.','هذه القراءة تحتاج إلى متابعة. اتصل بالمسؤول الآن.',1);else flash('');
+ const id=newId(r.at),b={...shots};$('mf').reset();$('ph').value='';shots.photo=shots.photo2=shots.photo3=null;$('prev').hidden=$('prev3').hidden=true;$('prev2').hidden=true;
+ for(const f in b)if(b[f])keep(id+':'+f,b[f]);put('draft',null);store('readings',id,r);const u=urgent(r);if(u)flash('This reading needs attention. Call the manager now.','هذه القراءة تحتاج إلى متابعة. اتصل بالمسؤول الآن.',1);else flash('');
  location.replace('#a');snapTo('a');noteA(u?said[1-(ar?0:1)]:t('Readings recorded. Now the additions.','تم تسجيل القراءات. الآن الإضافات.'),u)};
-// Only the items that fit the chosen reason are listed
-let auto='';
-const reason=()=>{const w=$('why').value,v=$('item').value,l=items.filter(o=>w==='ph'?phItems.includes(o.value):w==='feed'?!feedNot.includes(o.value):true);$('item').replaceChildren(...l);$('item').value=l.some(o=>o.value===v)?v:'';$('befL').hidden=w!=='ph';const p=all('readings')[0];if(w==='ph'&&['',auto].includes($('bef').value)&&p&&day(p.at)===today())$('bef').value=auto=String(p.ph);kind();chips()};
-$('why').onchange=reason;
-const kind=()=>{$('otherL').hidden=$('item').value!=='other'};$('item').onchange=()=>{kind();if($('item').value==='water')$('unit').value='L';chips()};
-$('af').onsubmit=e=>{e.preventDefault();$('ae').textContent=$('aok').textContent='';const who=named();if(!who){$('ae').textContent=noName();return}
- const x={at:Date.now(),who,why:$('why').value,before:$('why').value==='ph'?num($('bef').value):null,item:$('item').value,name:$('other').value.trim(),amount:num($('amt').value),unit:$('unit').value};
- if(!x.item||(x.item==='other'&&!x.name)){$('ae').textContent=t('Choose the item you added.','اختر المادة التي أضفتها.');$(x.item?'other':'item').focus();return}
- if(!check('ae','bef',x.before,0,14,x.why==='ph'))return;
- if(!check('ae','amt',x.amount,0.01,100000,1))return;
- $('aok').textContent=t('Recorded: ','تم التسجيل: ')+line({...x,col:'additions'})+(x.why==='ph'?t('. Measure pH again at ','. أعد قياس pH الساعة ')+hour(x.at+H)+'.':'');$('af').reset();$('why').value=x.why;store('additions',newId(x.at),x);reason()};
+// What is in the store, in the order it is used most. One tap adds one portion
+const KG=[1,'kg'],HG=[100,'g'],GROUPS=[['Group A','مجموعة أ',[['Ammonium nitrate',...KG],['Calcium nitrate',...KG],['Iron',...HG]]],
+ ['Group B','مجموعة ب',[['mgso4',...KG],['Potassium nitrate',...KG],['Middle Fert 10-50-10',...KG],['urea',...KG],['Trace elements',...HG]]],['','',[['soda',...KG]]]];
+let cart={};{const c=get('cart',null);if(c&&Date.now()-c.at<36e5)cart=c.v||{}}
+const qty=(n,u)=>'\u2068'+(u==='g'&&n>=1000?n/1000+' '+t('kg','كجم'):n+' '+(u==='g'?t('g','جرام'):t('kg','كجم')))+'\u2069';
+const keepCart=()=>{put('cart',Object.keys(cart).length?{at:Date.now(),v:cart}:null);tiles()};
+function tiles(){
+ const box=$('tiles');if(!box.children.length)for(const [e,a,list] of GROUPS){
+  if(e){const h=document.createElement('h3');h.dataset.e=e;h.dataset.a=a;box.append(h)}
+  const g=document.createElement('div');g.className=e?'g':'g one';
+  for(const [id,step,unit] of list){const d=document.createElement('div'),b=btn('',()=>{cart[id]=Math.min(step*99,(cart[id]||0)+step);$('ae').textContent='';keepCart()}),m=btn('−',()=>{cart[id]-=step;if(!(cart[id]>0))delete cart[id];keepCart()});
+   d.className='tile';d.dataset.id=id;d.dataset.u=unit;b.append(document.createElement('span'),document.createElement('b'));m.className='less';d.append(b,m);g.append(d)}box.append(g)}
+ for(const h of box.querySelectorAll('h3'))h.textContent=t(h.dataset.e,h.dataset.a);
+ for(const d of box.querySelectorAll('.tile')){const n=cart[d.dataset.id],[b,m]=d.children,l=label('item',d.dataset.id);d.className=n?'tile on':'tile';b.firstChild.textContent=l;b.lastChild.textContent=n?qty(n,d.dataset.u):'';m.hidden=!n;m.setAttribute('aria-label',t('Less ','قلّل ')+l)}
+ $('fin').textContent=Object.keys(cart).length?t('Save, finished','احفظ، خلصت'):t('No additions, finished','لا توجد إضافات، خلصت');
+}
+// The second step ends the work. Each material is stored as its own entry
+$('af').onsubmit=e=>{e.preventDefault();const who=named(),n=Date.now(),list=GROUPS.flatMap(g=>g[2]).filter(x=>cart[x[0]]);if(!who)return;
+ const made=list.map(([item,,unit],i)=>({at:n+i,who,why:item==='soda'?'other':'feed',before:null,item,name:'',amount:cart[item],unit}));cart={};keepCart();made.forEach(x=>store('additions',newId(x.at),x));
+ const text=made.map(x=>label('item',x.item)+' '+qty(x.amount,x.unit)).join(t(', ','، '));
+ if($('ph').value||!ofDay(today())[0].length){$('me').textContent=(made.length?t('Additions saved. ','تم حفظ الإضافات. '):'')+t('Save the readings too.','احفظ القراءات أيضًا.');snapTo('m');return}
+ const bad=said?.[2];goHome();if(!bad)flash(made.length?'Finished. Saved: '+text:"Today's work is done.",made.length?'خلصت. تم حفظ: '+text:'خلصت شغل القراءات والإضافات.')};
 function form(x){hid=x?x.id:null;const n=Date.now();$('hs').value=x?loc(x.at):'';$('he').value=x?.end?loc(x.end):x&&n-x.at<3*H?loc(n):'';$('kg').value=x&&has(x.kg)?x.kg:'';$('hx').textContent=$('hok').textContent='';$('hf').hidden=false;show();$(!$('hs').value?'hs':!$('he').value?'he':'kg').focus()}
 $('start').onclick=()=>{$('hok').textContent='';const who=named();if(!who){$('hok').textContent=noName();return}if(running())return;wake();const n=Date.now();store('harvests',newId(n),{at:n,end:null,mins:+$('plan').value,kg:null,who})};
 $('stop').onclick=()=>{put('hushed',running().id);form(running())};$('hush').onclick=()=>{put('hushed',running().id);tick()};$('test').onclick=()=>{wake();setTimeout(beep,150)};$('past').onclick=()=>form();$('hc').onclick=()=>{$('hf').hidden=true;show()};
@@ -412,7 +439,7 @@ $('hf').onsubmit=e=>{e.preventDefault();$('hx').textContent='';const who=named()
  if(!check('hx','kg',kg,0,500))return;
  const id=old?old.id:newId(a);$('hf').hidden=true;store('harvests',id,{at:a,end:b,mins:old?.mins||null,kg,who:old?.who||who});goHome();flash('Harvest saved.','تم حفظ الحصاد.');scrollTo(0,0)};
 
-show();reason();air();if(['m','a'].includes(tabNow()))snapTo(tabNow());
+show();air();if(['m','a'].includes(tabNow()))snapTo(tabNow());
 const ro=new ResizeObserver(draw);ro.observe($('days'));
 (async()=>{
  const c=get('cache',null);if(c)for(const k of cols)saved[k]=c[k]||{};
